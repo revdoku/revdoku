@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Version: 2026-11-21 · Updated: November 21, 2026*
+*Version: 2026-12-02 · Updated: December 2, 2026*
 
 Revdoku, at [revdoku.com](https://revdoku.com), publishes documentation sites from GitHub repositories, with a support mailbox for each site, private file storage and collaboration for people and authorized agents. Revdoku, Armenia operates the website and the Service. This notice covers personal information on our website and Service. Contact [support@revdoku.com](mailto:support@revdoku.com?subject=Privacy) with privacy questions or requests.
 
@@ -27,7 +27,7 @@ Revdoku controls account, website, security and billing processing. We generally
 
 Questions, searches and page counts are kept for the customer's plan period, 400 days or up to 2 years. Messages to a support team stay until the customer deletes them. A visitor who uses Do Not Track or Global Privacy Control, or the "Disable analytics" button on the site's Privacy page, is not counted and has no searches kept. Visitors can send privacy requests to the site's owner or to us.
 
-**AI agents.** A built-in AI agent checks incoming email for prompt injection and similar risks and labels it, for example as Junk. It is on for new accounts, and account administrators can turn it off or on. AI agents that you set up read email only as their settings allow. All AI runs on Amazon Web Services (Amazon Bedrock) in the same region as your account's data, and AWS does not keep the data or use it to train models. AI can miss harmful content or label an email wrongly. We do not guarantee its results and, to the extent the law permits, are not responsible for them (see section 7 of the [Terms of Use](https://revdoku.com/terms/)). We do not use AI on high-security accounts.
+**AI agents.** A built-in AI agent checks incoming email for prompt injection and similar risks and labels it, for example as Junk. It is off for new accounts, and account administrators can turn it on. AI agents that you set up read email only as their settings allow. All AI runs on Amazon Web Services (Amazon Bedrock) in the same region as your account's data, and AWS does not keep the data or use it to train models. AI can miss harmful content or label an email wrongly. We do not guarantee its results and, to the extent the law permits, are not responsible for them (see section 7 of the [Terms of Use](https://revdoku.com/terms/)). We do not use AI on high-security accounts.
 
 Where applicable, our legal bases are providing a requested contract, legitimate interests in operating and protecting the Service, compliance with legal duties, and consent where required. Acknowledging this notice is not consent to unrelated optional processing.
 
