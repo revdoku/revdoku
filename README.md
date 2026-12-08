@@ -4,7 +4,7 @@ Revdoku publishes your docs as a site from a GitHub repository. AI agents read t
 through its MCP server, visitors ask questions and get answers from the docs (Ask), and support requests arrive as tickets.
 
 - [Start free](https://app.revdoku.com/users/sign_up)
-- [Documentation](https://support.revdoku.com/docs/)
+- [Documentation](https://support.revdoku.com/)
 - [Pricing](https://app.revdoku.com/pricing)
 - Support: support@revdoku.com
 
@@ -18,7 +18,7 @@ Connect your AI app to create projects, connect GitHub, publish docs, read site 
 
 The hosted MCP server is `https://mcp.revdoku.com`. Add it as a connector in Claude, ChatGPT
 or another AI app, then sign in through the browser. It uses OAuth, and every tool needs the sign-in.
-See the [MCP guide](https://support.revdoku.com/docs/mcp).
+See the [MCP guide](https://support.revdoku.com/mcp).
 
 Or paste this prompt into your AI app:
 
@@ -73,21 +73,19 @@ revdoku publish --project-id prj_...
 ```
 
 `create` prints the ID of the new project (`prj_...`). Use it in `--project-id`, or set `REVDOKU_PROJECT_ID`.
-`github scan` prints `recommended_path`, the docs folder of the repository: pass it as `--repo-path`, because a site serves every file of the folder.
+`github scan` prints `recommended_path`, the docs folder of the repository: pass it as `--repo-path`, because a site serves the JSON and YAML files of the folder beside its pages.
 Revdoku only reads the repository. To change the docs, change them on GitHub.
 
-See [cli/README.md](./cli/README.md) or the [CLI guide](https://support.revdoku.com/docs/cli).
+See [cli/README.md](./cli/README.md) or the [CLI guide](https://support.revdoku.com/cli).
 
 ## For developers
 
-The REST API and the SDKs (`npm install revdoku`, `pip install revdoku`) are in the documentation:
+The REST API is in the documentation. Every example is an HTTP request:
 
-- [Quickstart](https://support.revdoku.com/docs/quickstart)
-- [API guide](https://support.revdoku.com/docs/api) and [API reference](https://support.revdoku.com/docs/api-reference)
-- [TypeScript SDK](https://support.revdoku.com/docs/sdks/typescript) ([source](https://github.com/revdoku/revdoku-typescript)) and
-  [Python SDK](https://support.revdoku.com/docs/sdks/python) ([source](https://github.com/revdoku/revdoku-python))
+- [Quickstart](https://support.revdoku.com/quickstart)
+- [API guide](https://support.revdoku.com/api) and [API reference](https://support.revdoku.com/api-reference)
 - [Examples](https://github.com/revdoku/docs/tree/main/examples)
-- [Changelog](https://support.revdoku.com/docs/changelog)
+- [Changelog](https://support.revdoku.com/changelog)
 
 ## License
 

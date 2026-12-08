@@ -19,10 +19,9 @@ Revdoku credentials locally under the host's tool policy.
 
 Ask to publish your docs, read the site analytics, answer support tickets or
 connect a GitHub repository. Access must cover the intended account and
-project. Connecting does not authorize unrelated writes, account creation or
-permanent deletion. Dashboard links do not grant access by themselves.
+project. Connecting does not authorize unrelated writes or account creation. Dashboard links do not grant access by themselves.
 
-- [Documentation](https://support.revdoku.com/docs/api)
+- [Documentation](https://support.revdoku.com/api)
 - [Privacy](https://revdoku.com/privacy/)
 - [Terms](https://revdoku.com/terms/)
 - Support: support@revdoku.com

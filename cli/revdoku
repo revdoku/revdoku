@@ -18,7 +18,7 @@ CLIENT_VERSION_FILE="${REVDOKU_CLIENT_VERSION_FILE:-${REVDOKU_CONFIG_DIR}/client
 UPDATE_CHECK_STAMP="${REVDOKU_CONFIG_DIR}/.update_check"
 
 installed_client_version() {
-  printf '%s' '1.0.592'
+  printf '%s' '1.0.593'
 }
 
 BASE_URL="${REVDOKU_URL:-$DEFAULT_URL}"
@@ -26,8 +26,6 @@ API_KEY="${REVDOKU_API_KEY:-}"
 DESCRIPTION="${REVDOKU_PROJECT_DESCRIPTION:-}"
 PROJECT_ID="${REVDOKU_PROJECT_ID:-}"
 METADATA_JSON="${REVDOKU_PROJECT_METADATA:-}"
-ACTION_REASON=""
-BROWSER_LOGIN_PATH="${REVDOKU_BROWSER_LOGIN_PATH:-/projects}"
 GRANT_TOKEN=""
 ACCOUNT_ID=""
 CLIENT_ACCOUNT_NAME=""
@@ -43,7 +41,6 @@ AGENT_RUN_ID="${REVDOKU_AGENT_RUN_ID:-}"
 AGENT_TASK="${REVDOKU_AGENT_TASK:-}"
 HTTP_TRANSIENT_MAX_ATTEMPTS="${REVDOKU_HTTP_TRANSIENT_MAX_ATTEMPTS:-5}"
 HTTP_RETRYABLE_CONFLICT_MAX_ATTEMPTS="${REVDOKU_HTTP_RETRYABLE_CONFLICT_MAX_ATTEMPTS:-12}"
-HTTP_LOCK_MAX_ATTEMPTS="${REVDOKU_HTTP_LOCK_MAX_ATTEMPTS:-3}"
 # Background work (a publish, a GitHub copy, a draft): how long a command waits for ready or failed, and how often it reads.
 WORK_WAIT_SECONDS="${REVDOKU_WAIT_SECONDS:-300}"
 WORK_WAIT_INTERVAL="${REVDOKU_WAIT_INTERVAL:-3}"
@@ -51,15 +48,10 @@ LOGIN="false"
 ACTION=""
 # The folder whose .revdoku file names the project of read commands.
 PATH_TO_STORE="."
-PROJECT_EXPLICIT="false"
 DELETE_CONFIRMATION=""
 WEBHOOK_URL=""
 ROTATE_SECRET="false"
-ACCESS_MODE=""
-PASSWORD_FILE=""
 SUPPORT_HANDOFF=""
-EMAIL_ALLOWLIST=""
-EMAIL_ALLOWLIST_SET="false"
 SUPPORT_LINK=""
 CONFIRM_SOURCE_CODE=""
 SITE_PREVIEW="false"
@@ -69,17 +61,11 @@ DRAFT_READ="false"
 SCAN_STOP="false"
 # Newline-separated website addresses of revdoku scan.
 SCAN_URLS=""
-SCAN_MAX_ARTICLES=""
+SCAN_MAX_PAGES=""
 DESCRIPTION_SET="false"
 SETTINGS_ACTION=""
 READ_FILE_PATH=""
 NEW_FILE_PATH=""
-ARTICLE_ID=""
-ARTICLE_VISIBILITY=""
-ARTICLE_SLUG=""
-ARTICLE_DO_NOT_PUBLISH=""
-ARTICLE_IMAGE_NAME=""
-ARTICLE_IMAGE_ARTICLE_ID=""
 LOCAL_FILE=""
 TICKET_ID=""
 MESSAGE_ID=""
@@ -107,8 +93,6 @@ TICKET_NOTE=""
 TICKET_NOTE_SET="false"
 TICKET_EXPECTED_NOTE=""
 TICKET_EXPECTED_NOTE_SET="false"
-EXPECTED_PROJECT_VERSION=""
-EXPECTED_VERSION_ID=""
 EMAIL_TEXT_FILE=""
 EMAIL_HTML_FILE=""
 PROJECT_LIST_STATUS="active"
@@ -234,7 +218,6 @@ Usage: revdoku <command> [PATH] [options]
                         Does not retry: after an uncertain result, read revdoku ls first.
                         Its files come from GitHub: revdoku github connect OWNER/NAME.
   update                Change the project's --title TEXT or --description TEXT.
-  o, open               Open this project in the dashboard.
   st, status            Show connection and account status.
   login                 Sign in to an existing account in the browser.
   grant TOKEN           Use a one-time connection token from the web app.
@@ -251,8 +234,6 @@ Usage: revdoku <command> [PATH] [options]
                         --expected-note TEXT is the note that you read ("" for none):
                         another stored note answers TICKET_NOTE_CONFLICT.
   ticket-download ID    Download a message's original EML (--message-id ID) or --attachment-id ID.
-  ticket-message-delete ID  Delete one message and its attachments (--message-id ID);
-                        confirm with --confirm-delete MESSAGE_ID.
   webhook               Show the project's webhook for ticket events.
   webhook-set           Set --webhook-url HTTPS_URL; optionally --rotate-secret.
   webhook-delete        Disable the webhook; requires --confirm-delete PROJECT_ID.
@@ -260,46 +241,23 @@ Usage: revdoku <command> [PATH] [options]
   files                 List project files.
   read PATH             Read a project file; --output FILE saves it locally.
   versions PATH         List one file's versions (PATH or a df_ file ID).
-  articles              List the knowledge base: the public articles of the Help Center
-                        and the private notes; --public or --private for one of them.
-  article ID            Read one article with its Markdown text.
-  article create --visibility public|private --file FILE
-                        Create an article from Markdown (- reads stdin). Its first
-                        # heading names it; --slug billing/refunds chooses the path.
-                        It never replaces an article. Does not retry.
-  article update ID     Change --file FILE (the text), --slug, --visibility or
-                        --do-not-publish true|false. Does not retry.
-  article delete ID     Delete an article. Its versions stay: restore brings it back.
-  article restore ID --version-id ID
-                        Make an earlier version current; a deleted article comes back.
-  article versions ID   List the versions of an article.
-  article images        List the images of the knowledge base; --public or --private.
-  article image --file FILE --article-id ID | --visibility public|private
-                        Add an image (.jpg, .png, .webp) beside the articles and
-                        print the Markdown link for the article's text. Optional --name.
-                        A public article or image needs publish access. A write never
-                        publishes: the site shows it after the next publish. A public
-                        article with --do-not-publish true stays off the site; the
-                        site's AI still answers from it.
-  scan URL...           Scan a public website: an AI writes one article per page
-                        into _kb/public/. One URL reads it and its linked pages;
-                        more read exactly those. Optional --max-articles N.
+  scan URL...           Scan a public website: an AI writes one docs page per page
+                        into _docs/. One URL reads it and its linked pages;
+                        more read exactly those. Optional --max-pages N.
                         Does not retry. Waits for the scan. --read shows the
-                        newest scan; --stop stops it (written articles stay).
+                        newest scan; --stop stops it (written pages stay).
                         Uses credits; see https://app.revdoku.com/pricing.json.
   archive | unarchive    Manage a project.
   publish               Publish the project's files as its site, where the account can publish.
-                        Optional --access-mode public|password|require_email and
-                        --password-file FILE (- reads stdin). Does not retry.
+                        Every site is public. Does not retry.
                         Waits until the site is ready or failed.
                         --support form|form_email|email|link|none sets how visitors
                         reach a person (none: no way to a person); --support-link URL
-                        sends them to your support page. --email-allowlist A,B sets
-                        who passes the email-code gate ("" removes the list).
+                        sends them to your support page.
                         A first publish of a repository folder that looks like
                         source code needs --confirm-source-code (every file is public).
                         Uses credits; see https://app.revdoku.com/pricing.json.
-  preview               Make a 24-hour preview with the same options.
+  preview               Make a 24-hour preview of the project's files.
                         --branch NAME previews a branch of the connected repository.
                         Uses credits; see https://app.revdoku.com/pricing.json.
   site                  Show the site: URL, status and access; --preview for the newest preview,
@@ -310,7 +268,7 @@ Usage: revdoku <command> [PATH] [options]
                         Change the settings of a JSON object (- reads stdin);
                         null removes one. It publishes nothing.
   unpublish             Take the site down. It goes offline in the background.
-  github                Show the GitHub repository whose branch is copied into _repo/.
+  github                Show the GitHub repository whose branch is copied into _docs/.
   github accounts       List GitHub accounts connected to the account.
   github repos ID       List the repositories of one connected GitHub account.
   github setup-link     Print the links a person opens to add a GitHub account.
@@ -325,17 +283,12 @@ Usage: revdoku <command> [PATH] [options]
   github sync           Sync the repository now, and wait for the copy.
   github branches       List the branches that a preview can show, in pages.
   github disconnect     Stop syncing; requires --confirm-delete PROJECT_ID. Files stay.
-  delete                Preview permanent deletion; requires explicit account/project.
-  accounts              List accounts granted to this credential.
+  accounts              The status: status.accounts lists the accounts of this credential.
   account limits                 Read effective project and storage quotas
-  account get ID        Read one granted account.
   account               The status and the limits of the account, in one answer.
   account create-client NAME     Create a client account within an authorized agency.
-  dashboard             Print a dashboard link (dashboard_link.url); normal sign-in is required.
 
 Options:
-  --reason TEXT         Optional purpose for this action (up to 2000 characters).
-                        AI agents should explain intentional reads and changes.
   --account-id ID       Select a granted account for this command.
   --client-name NAME    Client person or business (account create-client).
   --project-id ID        Target project; overrides the local .revdoku binding.
@@ -348,7 +301,7 @@ Options:
   --limit N   --cursor CURSOR          List page size (maximum 200) and next page.
                                        Use pagination.next_cursor from the last page.
   --status open|pending|solved|all     Ticket list filter, or the new status (ticket-update, without all).
-  --folder PATH                        files: only this folder, for example _kb/private.
+  --folder PATH                        files: only this folder, for example _docs/guides.
   --channel email|chat|feedback        Ticket list filter: where the ticket started.
   --label NAME   --updated-after TIME  Ticket list filters (label name; ISO 8601 time).
   --number N   --requester EMAIL       Ticket list filters (ticket number; the address that opened it).
@@ -360,21 +313,12 @@ Options:
   --note TEXT                          ticket-update: the team's internal note, never sent ("" removes it).
   --expected-note TEXT                 ticket-update with --note: the note that you read ("" for no note).
   --attachment-id ID   --output FILE   Download a selected message attachment.
-  --version-id ID                      File version for read and article restore.
-  --file FILE                          Local file for article create, update and image, and settings set (- reads stdin).
-  --visibility public|private          article create, update (moves it) and image; --public and --private list one kind.
-  --slug SLUG   --do-not-publish true|false   article create and update.
-  --name NAME   --article-id ID        article image: the file name, and the article whose folder gets the image.
-  --expected-project-version ID        article create, update, delete, restore and image: the project_version that you read.
-                                       When the project changed since, the answer is
-                                       PROJECT_VERSION_CONFLICT and nothing changes.
-  --expected-version-id ID             article update, delete and restore: the article's version_id that
-                                       you read. When the article changed since, the answer is
-                                       ARTICLE_VERSION_CONFLICT and nothing changes.
+  --version-id ID                      File version for read.
+  --file FILE                          settings set: the JSON file of the settings to change (- reads stdin).
   --description TEXT   --metadata JSON
   --username NAME      --domain HOST          Project creation email address options.
   --title TEXT                                Project title for create (default: the username) or update.
-  --confirm-delete TOKEN  Execute a reviewed deletion preview (expires in 10 minutes).
+  --confirm-delete ID     Confirm webhook-delete or github disconnect with the project ID.
   --api-key KEY        API credential (or REVDOKU_API_KEY / $CREDENTIALS_PATH).
   --agent NAME         Name the AI agent or tool that runs the CLI (default: auto-detected).
   --version            Print installed client version.
@@ -384,9 +328,7 @@ Examples:
   revdoku github scan acme/docs --project-id prj_...
   revdoku github connect acme/docs --repo-path docs --project-id prj_...
   revdoku files --project-id prj_...
-  revdoku read _repo/notes.md --project-id prj_... --reason "Review project decisions"
-  revdoku article create --visibility private --file refunds.md --project-id prj_...
-  revdoku dashboard
+  revdoku read _docs/index.mdx --project-id prj_...
 
 Plans: https://app.revdoku.com/pricing
 USAGE
@@ -411,19 +353,11 @@ while [[ $# -gt 0 ]]; do
       [[ $# -ge 2 ]] || die "--webhook-url requires a value"
       WEBHOOK_URL="$2"; shift 2 ;;
     --rotate-secret) ROTATE_SECRET="true"; shift ;;
-    --access-mode)
-      [[ $# -ge 2 && "$2" =~ ^(public|password|require_email)$ ]] || die "--access-mode must be public, password or require_email"
-      ACCESS_MODE="$2"; shift 2 ;;
-    --password-file)
-      [[ $# -ge 2 ]] || die "--password-file requires a path, or - for standard input"
-      PASSWORD_FILE="$2"; shift 2 ;;
+    --access-mode|--password-file|--email-allowlist)
+      die "$1 was removed. Every site is public." ;;
     --support)
       [[ $# -ge 2 && "$2" =~ ^(form|form_email|email|link|none)$ ]] || die "--support must be form, form_email, email, link or none"
       SUPPORT_HANDOFF="$2"; shift 2 ;;
-    --email-allowlist)
-      # Addresses and domains apart by commas; an empty value removes the list.
-      [[ $# -ge 2 ]] || die "--email-allowlist requires a comma-separated list, or \"\" to remove it"
-      EMAIL_ALLOWLIST="$2"; EMAIL_ALLOWLIST_SET="true"; shift 2 ;;
     --support-link)
       [[ $# -ge 2 && "$2" == https://* ]] || die "--support-link requires an https URL"
       SUPPORT_LINK="$2"; shift 2 ;;
@@ -433,9 +367,9 @@ while [[ $# -gt 0 ]]; do
     --no-wait) WAIT_FOR_WORK="false"; shift ;;
     --read) DRAFT_READ="true"; shift ;;
     --stop) SCAN_STOP="true"; shift ;;
-    --max-articles)
-      [[ $# -ge 2 && "$2" =~ ^[1-9][0-9]*$ ]] || die "--max-articles must be a whole number from 1"
-      SCAN_MAX_ARTICLES="$2"; shift 2 ;;
+    --max-pages)
+      [[ $# -ge 2 && "$2" =~ ^[1-9][0-9]*$ ]] || die "--max-pages must be a whole number from 1"
+      SCAN_MAX_PAGES="$2"; shift 2 ;;
     --branch|--repo-path|--installation-id)
       [[ $# -ge 2 && -n "$2" && "$2" != -* ]] || die "$1 requires a value"
       case "$1" in
@@ -487,7 +421,6 @@ while [[ $# -gt 0 ]]; do
     --project-id)
       [[ $# -ge 2 ]] || die "--project-id requires a value"
       PROJECT_ID="$2"
-      PROJECT_EXPLICIT="true"
       shift 2
       ;;
     --status|--query)
@@ -530,33 +463,9 @@ while [[ $# -gt 0 ]]; do
       TICKET_EXPECTED_NOTE="$2"; TICKET_EXPECTED_NOTE_SET="true"
       shift 2
       ;;
-    --visibility)
-      [[ $# -ge 2 && "$2" =~ ^(public|private)$ ]] || die "--visibility must be public or private"
-      ARTICLE_VISIBILITY="$2"; shift 2 ;;
-    --public|--private) ARTICLE_VISIBILITY="${1#--}"; shift ;;
-    --slug)
-      [[ $# -ge 2 && -n "$2" && "$2" != -* ]] || die "--slug requires a value, such as billing/refunds"
-      ARTICLE_SLUG="$2"; shift 2 ;;
-    --do-not-publish)
-      [[ $# -ge 2 && "$2" =~ ^(true|false)$ ]] || die "--do-not-publish must be true or false"
-      ARTICLE_DO_NOT_PUBLISH="$2"; shift 2 ;;
-    --name)
-      [[ $# -ge 2 && -n "$2" && "$2" != -* ]] || die "--name requires a file name, such as diagram.png"
-      ARTICLE_IMAGE_NAME="$2"; shift 2 ;;
-    --article-id)
-      [[ $# -ge 2 && "$2" =~ ^df_[A-Za-z0-9]+$ ]] || die "--article-id requires an article id (df_...)"
-      ARTICLE_IMAGE_ARTICLE_ID="$2"; shift 2 ;;
     --number)
       [[ $# -ge 2 && "$2" =~ ^[1-9][0-9]{0,8}$ ]] || die "--number requires a ticket number, such as 12"
       TICKET_NUMBER="$2"; shift 2 ;;
-    --expected-version-id)
-      [[ $# -ge 2 && -n "$2" && "$2" != -* ]] || die "--expected-version-id requires the article's version_id"
-      EXPECTED_VERSION_ID="$2"; shift 2 ;;
-    --expected-project-version)
-      [[ $# -ge 2 && -n "$2" && "$2" != -* ]] || die "--expected-project-version requires a project version id"
-      EXPECTED_PROJECT_VERSION="$2"
-      shift 2
-      ;;
     --attach|--text|--text-file|--html-file|--add-label|--remove-label)
       [[ $# -ge 2 && -n "$2" ]] || die "$1 requires a value"
       case "$1" in
@@ -594,12 +503,10 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     --reason)
-      [[ $# -ge 2 ]] || die "--reason requires a value"
-      ACTION_REASON="$2"
-      shift 2
+      die "--reason was removed. The API takes no reason."
       ;;
     --confirm-delete)
-      [[ $# -ge 2 && -n "$2" ]] || die "--confirm-delete requires a preview token"
+      [[ $# -ge 2 && -n "$2" ]] || die "--confirm-delete requires the project ID"
       DELETE_CONFIRMATION="$2"
       shift 2
       ;;
@@ -636,28 +543,11 @@ while [[ $# -gt 0 ]]; do
       else
         VERB_SEEN="true"
         case "$1" in
-          upload|put|append)
-            die "Write an article with: revdoku article create --visibility private --file FILE. The files of _repo/ come from the GitHub repository. Change the files on GitHub." ;;
-          # The knowledge base is written through its articles (user request 2026-11-26).
-          write)          die "revdoku write was removed. Use revdoku article create, revdoku article update or revdoku article image." ;;
-          mv)             die "revdoku mv was removed. Use revdoku article update ID --slug SLUG or --visibility public|private." ;;
-          rm)             die "revdoku rm was removed. Use revdoku article delete ID." ;;
-          restore)        die "revdoku restore was removed. Use revdoku article restore ID --version-id ID." ;;
-          articles)       ACTION="list_articles"; shift ;;
-          article)
-            shift
-            case "${1:-}" in
-              create) ACTION="article_create"; shift ;;
-              image) ACTION="article_image"; shift ;;
-              images) ACTION="article_images"; shift ;;
-              update|delete|restore|versions)
-                [[ $# -ge 2 && "$2" =~ ^df_[A-Za-z0-9]+$ ]] || die "article $1 needs an article id (df_...); see revdoku articles"
-                ACTION="article_$1"; ARTICLE_ID="$2"; shift 2 ;;
-              df_*)
-                [[ "$1" =~ ^df_[A-Za-z0-9]+$ ]] || die "article needs an article id (df_...)"
-                ACTION="get_article"; ARTICLE_ID="$1"; shift ;;
-              *) die "article takes an article id (df_...) or create, update, delete, restore, versions, image or images" ;;
-            esac ;;
+          # Removed names answer what replaced them. The CLI writes no file: the docs change on GitHub or through the API.
+          upload|put|append|write|mv|rm|restore)
+            die "revdoku $1 was removed. With a repository connected: Change the files on GitHub. Without one, write docs with POST /v1/projects/PROJECT_ID/files (https://support.revdoku.com/api)." ;;
+          articles|article)
+            die "revdoku $1 was removed: the articles are gone. The docs are the files of _docs/. Use revdoku files and revdoku read." ;;
           publish|preview|site) ACTION="$1"; shift ;;
           # The site settings: read them, or change the fields of a JSON object (settings set --file FILE).
           settings)
@@ -692,18 +582,22 @@ while [[ $# -gt 0 ]]; do
           # Removed names answer what replaced them.
           p)              die "The command p was removed. Use revdoku publish." ;;
           sites)          die "revdoku sites was removed. Use revdoku ls for the projects and revdoku site for the site of one." ;;
-          analytics)      die "revdoku analytics was removed. Read GET /v1/projects/PROJECT_ID/analytics: https://support.revdoku.com/docs/api" ;;
+          analytics)      die "revdoku analytics was removed. Read GET /v1/projects/PROJECT_ID/analytics: https://support.revdoku.com/api" ;;
           i|init)         die "revdoku init was removed. Use revdoku create, then revdoku github connect OWNER/NAME." ;;
           ls|list)        ACTION="list_projects"; shift ;;
-          accounts)       ACTION="list_accounts"; shift ;;
+          # The status lists every granted account (2026-12-01): accounts prints it.
+          accounts)       ACTION="connection_status"; shift ;;
           create)         ACTION="create_project"; shift ;;
-          o|open)         ACTION="open_dashboard"; shift ;;
+          # The status answers the dashboard address (2026-12-01).
+          o|open|dashboard) die "revdoku $1 was removed. Use revdoku status: status.dashboard_url is the address of the dashboard." ;;
           st|status)      ACTION="connection_status"; shift ;;
           login)          LOGIN="true"; shift ;;
           grant)          [[ $# -ge 2 && "$2" != -* ]] || die "grant needs the one-time token right after it"; ACTION="exchange_grant"; GRANT_TOKEN="$2"; shift 2 ;;
           webhook|webhook-set|webhook-delete|events-subscription) ACTION="$1"; shift ;;
           tickets)        ACTION="list_tickets"; shift ;;
-          ticket|ticket-messages|ticket-reply|ticket-draft|ticket-update|ticket-download|ticket-message-delete)
+          # API clients, MCP and the CLI delete no project and no ticket message (2026-12-01).
+          ticket-message-delete) die "revdoku ticket-message-delete was removed. Delete a message or a ticket in the dashboard." ;;
+          ticket|ticket-messages|ticket-reply|ticket-draft|ticket-update|ticket-download)
             [[ $# -ge 2 && "$2" =~ ^tkt_[A-Za-z0-9]+$ ]] || die "$1 requires a ticket id (tkt_...); see revdoku tickets"
             ACTION="$1"; TICKET_ID="$2"; shift 2 ;;
           files)          ACTION="list_files"; shift ;;
@@ -711,7 +605,7 @@ while [[ $# -gt 0 ]]; do
           versions)       [[ $# -ge 2 && "$2" != -* ]] || die "versions needs a project PATH right after it, e.g. revdoku versions notes.md --project-id ID"; ACTION="list_versions"; READ_FILE_PATH="$2"; shift 2 ;;
           archive)        ACTION="archive_project"; shift ;;
           unarchive)      ACTION="unarchive_project"; shift ;;
-          delete)         ACTION="delete_project"; shift ;;
+          delete)         die "revdoku delete was removed. Delete an archived project in the dashboard." ;;
           account)
             shift
             if [[ "${1:-}" == "create-client" ]]; then
@@ -720,13 +614,11 @@ while [[ $# -gt 0 ]]; do
             elif [[ "${1:-}" == "limits" ]]; then
               ACTION="account_limits"; shift
             elif [[ "${1:-}" == "get" ]]; then
-              [[ $# -ge 2 && "$2" =~ ^acct_[A-Za-z0-9]+$ ]] || die "account get needs an account id"
-              ACTION="get_account"; ACCOUNT_DETAILS_ID="$2"; shift 2
+              die "revdoku account get was removed. Use revdoku status: status.accounts lists the accounts."
             else
               ACTION="account_status"
             fi
             ;;
-          dashboard)      ACTION="open_dashboard"; shift ;;
           help)           usage; exit 0 ;;
           version)        printf '%s\n' "$(installed_client_version)"; exit 0 ;;
           *)
@@ -746,25 +638,14 @@ fi
 
 BASE_URL="${BASE_URL%/}"
 validate_base_url
-[[ -z "$DELETE_CONFIRMATION" || "$ACTION" == "delete_project" || "$ACTION" == "ticket-message-delete" || "$ACTION" == "webhook-delete" || "$GITHUB_ACTION" == "disconnect" ]] || die "--confirm-delete is only available with delete, ticket-message-delete, webhook-delete or github disconnect"
+[[ -z "$DELETE_CONFIRMATION" || "$ACTION" == "webhook-delete" || "$GITHUB_ACTION" == "disconnect" ]] || die "--confirm-delete is only available with webhook-delete or github disconnect"
 if [[ ( -n "$WEBHOOK_URL" || "$ROTATE_SECRET" == "true" ) && "$ACTION" != "webhook-set" ]]; then
   die "--webhook-url and --rotate-secret require webhook-set"
 fi
 [[ "$TICKET_NOTE_SET" != "true" || "$ACTION" == "ticket-update" ]] || die "--note requires ticket-update"
 [[ "$TICKET_EXPECTED_NOTE_SET" != "true" || ( "$ACTION" == "ticket-update" && "$TICKET_NOTE_SET" == "true" ) ]] || die "--expected-note requires ticket-update with --note"
-case "$ACTION" in
-  article_create|article_update|article_delete|article_restore|article_image) ;;
-  *) [[ -z "$EXPECTED_PROJECT_VERSION" ]] || die "--expected-project-version requires article create, update, delete, restore or image" ;;
-esac
-[[ -z "$EXPECTED_VERSION_ID" || "$ACTION" =~ ^article_(update|delete|restore)$ ]] || die "--expected-version-id requires article update, delete or restore"
 [[ "$SITE_PREVIEWS" != "true" || "$ACTION" == "site" ]] || die "--previews works with site only"
 [[ "$ACTION" != "site" || "$SITE_PREVIEWS" == "true" || -z "$LIST_LIMIT$LIST_CURSOR" ]] || die "--limit and --cursor require site --previews"
-case "$ACTION" in
-  list_articles|article_images|article_create|article_update|article_image) ;;
-  *) [[ -z "$ARTICLE_VISIBILITY" ]] || die "--visibility, --public and --private require articles, article images or article create, update or image" ;;
-esac
-[[ -z "$ARTICLE_SLUG$ARTICLE_DO_NOT_PUBLISH" || "$ACTION" == "article_create" || "$ACTION" == "article_update" ]] || die "--slug and --do-not-publish require article create or update"
-[[ -z "$ARTICLE_IMAGE_NAME$ARTICLE_IMAGE_ARTICLE_ID" || "$ACTION" == "article_image" ]] || die "--name and --article-id require article image"
 [[ -z "$LIST_FOLDER" || "$ACTION" == "list_files" ]] || die "--folder requires files"
 if [[ -n "$EMAIL_ATTACHMENTS$EMAIL_SUBJECT$EMAIL_TEXT$EMAIL_TEXT_FILE$EMAIL_HTML_FILE" && "$ACTION" != "ticket-reply" ]]; then
   die "--attach, --subject, --text, --text-file and --html-file require ticket-reply"
@@ -772,8 +653,8 @@ fi
 [[ -z "$EMAIL_ADD_LABELS$EMAIL_REMOVE_LABELS" || "$ACTION" == "ticket-update" ]] || die "--add-label and --remove-label require ticket-update"
 [[ -z "$TICKET_CHANNEL$TICKET_LABEL$TICKET_UPDATED_AFTER$TICKET_NUMBER$TICKET_REQUESTER" || "$ACTION" == "list_tickets" ]] || die "--channel, --label, --updated-after, --number and --requester require tickets"
 case "$ACTION" in
-  ticket-messages|ticket-download|ticket-message-delete) ;;
-  *) [[ -z "$MESSAGE_ID" ]] || die "--message-id requires ticket-messages, ticket-download or ticket-message-delete" ;;
+  ticket-messages|ticket-download) ;;
+  *) [[ -z "$MESSAGE_ID" ]] || die "--message-id requires ticket-messages or ticket-download" ;;
 esac
 [[ -z "$EMAIL_ATTACHMENT_ID" || "$ACTION" == "ticket-download" ]] || die "--attachment-id requires ticket-download"
 if [[ -n "$STATUS_OPTION" ]]; then
@@ -790,8 +671,8 @@ if [[ "$PROJECT_LIST_OPTIONS" == "true" && "$ACTION" != "list_projects" ]]; then
   die "--query requires ls or list"
 fi
 case "$ACTION:$GITHUB_ACTION" in
-  list_projects:|list_files:|list_tickets:|ticket-messages:|list_versions:|list_articles:|article_versions:|article_images:|site:|github:accounts|github:repos|github:branches) ;;
-  *) [[ -z "$LIST_LIMIT$LIST_CURSOR" ]] || die "--limit and --cursor require ls, files, articles, article versions, tickets, ticket-messages, versions, github accounts, github repos or github branches" ;;
+  list_projects:|list_files:|list_tickets:|ticket-messages:|list_versions:|site:|github:accounts|github:repos|github:branches) ;;
+  *) [[ -z "$LIST_LIMIT$LIST_CURSOR" ]] || die "--limit and --cursor require ls, files, tickets, ticket-messages, versions, github accounts, github repos or github branches" ;;
 esac
 # Each GitHub option belongs to one or two github commands, so none is silently ignored.
 [[ -z "$GITHUB_BRANCH" || "$GITHUB_ACTION" == "connect" || "$GITHUB_ACTION" == "scan" || "$ACTION" == "preview" ]] || die "--branch requires github connect, github scan or preview"
@@ -800,15 +681,12 @@ esac
 [[ -z "$CONFIRM_SOURCE_CODE" || "$ACTION" == "publish" ]] || die "--confirm-source-code works with publish only"
 [[ -z "$GITHUB_AUTO_PUBLISH" || "$GITHUB_ACTION" == "set" ]] || die "--auto-publish requires github set"
 [[ -z "$GITHUB_PROJECT_FILES" || "$GITHUB_ACTION" == "connect" ]] || die "--project-files requires github connect"
-if [[ -n "$VERSION_ID" && "$ACTION" != "read_file" && "$ACTION" != "article_restore" ]]; then
-  die "--version-id requires read or article restore"
+if [[ -n "$VERSION_ID" && "$ACTION" != "read_file" ]]; then
+  die "--version-id requires read"
 fi
-case "$ACTION" in
-  article_create|article_update|article_image) ;;
-  *) [[ -z "$LOCAL_FILE" || "$SETTINGS_ACTION" == "set" ]] || die "--file requires article create, update or image, or settings set" ;;
-esac
+[[ -z "$LOCAL_FILE" || "$SETTINGS_ACTION" == "set" ]] || die "--file requires settings set"
 [[ "$DRAFT_READ" != "true" || "$ACTION" == "ticket-draft" || "$ACTION" == "website_scan" ]] || die "--read requires ticket-draft or scan"
-[[ "$SCAN_STOP" != "true" && -z "$SCAN_MAX_ARTICLES" || "$ACTION" == "website_scan" ]] || die "--stop and --max-articles require scan"
+[[ "$SCAN_STOP" != "true" && -z "$SCAN_MAX_PAGES" || "$ACTION" == "website_scan" ]] || die "--stop and --max-pages require scan"
 if [[ "$ACTION" == "website_scan" ]]; then
   # One choice: start (addresses), --read or --stop.
   scan_choices=0
@@ -816,7 +694,7 @@ if [[ "$ACTION" == "website_scan" ]]; then
   [[ "$DRAFT_READ" != "true" ]] || scan_choices=$((scan_choices + 1))
   [[ "$SCAN_STOP" != "true" ]] || scan_choices=$((scan_choices + 1))
   [[ "$scan_choices" -eq 1 ]] || die "scan takes website addresses (scan acme.com), --read or --stop"
-  [[ -z "$SCAN_MAX_ARTICLES" || -n "$SCAN_URLS" ]] || die "--max-articles requires scan with addresses"
+  [[ -z "$SCAN_MAX_PAGES" || -n "$SCAN_URLS" ]] || die "--max-pages requires scan with addresses"
 fi
 if [[ -n "$EMAIL_USERNAME$EMAIL_DOMAIN" && "$ACTION" != "create_project" ]]; then
   die "--username and --domain require create"
@@ -825,9 +703,6 @@ if [[ -n "$PROJECT_TITLE" && "$ACTION" != "create_project" && "$ACTION" != "upda
   die "--title requires create or update"
 fi
 [[ "$DESCRIPTION_SET" != "true" || "$ACTION" == "create_project" || "$ACTION" == "update_project" ]] || die "--description requires create or update"
-if [[ "$ACTION" == "delete_project" ]]; then
-  [[ "$PROJECT_EXPLICIT" == "true" && -n "$PROJECT_ID" && -n "$ACCOUNT_ID" ]] || die "delete requires explicit --account-id and --project-id"
-fi
 [[ -n "$AGENT_NAME" ]] || AGENT_NAME="$(detect_agent_name)"
 
 need_cmd curl
@@ -843,9 +718,6 @@ else
   die "requires jq"
 fi
 
-ACTION_REASON="$("$JQ_BIN" -rn --arg reason "$ACTION_REASON" '$reason | gsub("^\\s+|\\s+$"; "")')"
-"$JQ_BIN" -en --arg reason "$ACTION_REASON" '$reason | length <= 2000' >/dev/null || die "--reason must be 2000 characters or fewer"
-
 API_KEY_FROM_CREDENTIALS="false"
 if [[ -z "$API_KEY" && -f "$CREDENTIALS_PATH" ]]; then
   [[ ! -L "$CREDENTIALS_PATH" ]] || die "refusing symlink credentials"
@@ -860,10 +732,6 @@ if [[ -z "$PROJECT_ID" && "$API_KEY_FROM_CREDENTIALS" == "true" && -f "$DEFAULT_
   PROJECT_ID="$(tr -d '\r\n' < "$DEFAULT_PROJECT_PATH")"
 fi
 
-# Earlier releases read REVDOKU_MAILBOX_ID. Stop rather than create a new project.
-if [[ -n "${REVDOKU_MAILBOX_ID:-}" && -z "${REVDOKU_PROJECT_ID:-}" && "$PROJECT_EXPLICIT" != "true" ]]; then
-  die "Rename REVDOKU_MAILBOX_ID to REVDOKU_PROJECT_ID, or use --project-id."
-fi
 # A .revdoku file binds this folder to a project for read commands.
 # An explicit --project-id takes precedence.
 if [[ -d "$PATH_TO_STORE" || ! -e "$PATH_TO_STORE" ]]; then
@@ -874,10 +742,6 @@ fi
 [[ ! -L "$REVDOKU_PROJECT_FILE" ]] || die "refusing symlink project binding"
 if [[ -f "$REVDOKU_PROJECT_FILE" ]]; then
   BINDING_EXISTED="true"
-  # Earlier releases wrote mailbox_id=. Stop rather than create a new project for this folder.
-  if [[ "$PROJECT_EXPLICIT" != "true" ]] && LC_ALL=C grep -q '^mailbox_id=' "$REVDOKU_PROJECT_FILE"; then
-    die "Replace mailbox_id with project_id in .revdoku, or use --project-id."
-  fi
   BOUND_PROJECT_ID="$(sed -n 's/^project_id=//p' "$REVDOKU_PROJECT_FILE" 2>/dev/null | head -n1 | tr -d '\r')"
 fi
 if [[ -z "$PROJECT_ID" && -n "$BOUND_PROJECT_ID" ]]; then
@@ -886,7 +750,6 @@ fi
 [[ -z "$PROJECT_ID" ]] || validate_id project_id "$PROJECT_ID"
 [[ -z "$ACCOUNT_ID" ]] || validate_id account_id "$ACCOUNT_ID"
 [[ -z "$VERSION_ID" ]] || validate_id version_id "$VERSION_ID"
-[[ -z "$EXPECTED_PROJECT_VERSION" ]] || validate_id expected_project_version "$EXPECTED_PROJECT_VERSION"
 for header_value in "$API_KEY" "$AGENT_NAME" "$AGENT_CLIENT" "$AGENT_VERSION" "$AGENT_RUN_ID" "$AGENT_TASK"; do
   [[ "$header_value" != *[[:cntrl:]]* ]] || die "control characters are not allowed in request headers"
 done
@@ -991,10 +854,6 @@ http_conflict_retry_allowed() {
   esac
 }
 
-http_lock_retry_allowed() {
-  return 1
-}
-
 lock_detail_summary() {
   local details_json="${1:-{}}"
   "$JQ_BIN" -r '
@@ -1018,15 +877,6 @@ agent_header_args() {
   [[ -n "$AGENT_TASK" ]] && printf "%s\0" "-H" "X-Revdoku-Agent-Task: ${AGENT_TASK}"
 }
 
-reason_request_path() {
-  local path="$1" separator="?"
-  if [[ -n "$ACTION_REASON" ]]; then
-    [[ "$path" != *\?* ]] || separator="&"
-    path="${path}${separator}reason=$("$JQ_BIN" -rn --arg value "$ACTION_REASON" '$value | @uri')"
-  fi
-  printf '%s' "$path"
-}
-
 http_json() {
   local method="$1"
   local path="$2"
@@ -1038,12 +888,11 @@ http_json() {
   if [[ "$method" == "POST" && "$path" == "/api/v1/projects" ]]; then
     HTTP_TRANSIENT_MAX_ATTEMPTS=0
   fi
-  # Never send a ticket reply, a publish, a GitHub connect, a website scan or an article write twice: a publish may already be queued and charged after a
+  # Never send a ticket reply, a publish, a GitHub connect, or a website scan twice: a publish may already be queued and charged after a
   # lost response, and a connect may already copy the repository. Rate limits also return without a retry
   # (the hourly publish limit waits an hour).
   local send_once="false"
-  if [[ "$method" == "POST" && "$path" =~ ^/api/v1/projects/[^/?]+/(tickets/[^/?]+/(messages|draft)|publication(/preview)?|github|website_scan|articles(/images)?|articles/[^/?]+/restore)$ ]] ||
-    [[ "$method" == "PATCH" && "$path" =~ ^/api/v1/projects/[^/?]+/articles/[^/?]+$ ]]; then
+  if [[ "$method" == "POST" && "$path" =~ ^/api/v1/projects/[^/?]+/(tickets/[^/?]+/(messages|draft)|publication(/preview)?|github|website_scan)$ ]]; then
     HTTP_TRANSIENT_MAX_ATTEMPTS=0
     send_once="true"
   fi
@@ -1057,13 +906,6 @@ http_json() {
       path="$(account_request_path "$path")"
     else
       payload="$("$JQ_BIN" -c --arg account_id "$ACCOUNT_ID" '. + {account_id: $account_id}' <<<"$payload")"
-    fi
-  fi
-  if [[ -n "$ACTION_REASON" && "$auth" == "true" && "$path" == /api/v1/* ]]; then
-    if [[ "$method" == "GET" || "$method" == "HEAD" || "$method" == "DELETE" ]]; then
-      path="$(reason_request_path "$path")"
-    else
-      payload="$("$JQ_BIN" -c --arg reason "$ACTION_REASON" '. + {reason: $reason}' <<<"$payload")"
     fi
   fi
   local body_file status message code request_id retry_after details_json upgrade_url next_action browser_url attempt curl_status delay agent_args=()
@@ -1138,7 +980,7 @@ http_json() {
     browser_url="$("$JQ_BIN" -r '.error.browser_url? // empty | strings | select(test("^https://[^\\s\\p{Cc}]+$"))' "$body_file" 2>/dev/null || true)"
 
     # Plan limits also answer 429 (for example PROJECT_CREATION_LIMIT_REACHED); only rate limits clear on retry.
-    # A wait above a minute (a sign-in code limit, a daily limit) is told, not slept through.
+    # A wait above a minute (a daily limit) is told, not slept through.
     if [[ "$method" != "DELETE" && "$send_once" != "true" && "$status" == "429" && "$attempt" -lt 20 ]] &&
       [[ -z "$code" || "$code" == *RATE_LIMIT* ]] && [[ ! "$retry_after" =~ ^[0-9]+$ || "$retry_after" -le 60 ]]; then
       [[ "$retry_after" =~ ^[0-9]+$ && "$retry_after" -gt 0 ]] || retry_after=5
@@ -1152,14 +994,6 @@ http_json() {
       attempt=$((attempt + 1))
       delay="$(retry_delay_for_attempt "$attempt" "$retry_after")"
       echo "Server is busy while calling $path; retrying in ${delay}s (${attempt}/${HTTP_RETRYABLE_CONFLICT_MAX_ATTEMPTS})..." >&2
-      sleep "$delay"
-      continue
-    fi
-
-    if [[ "$status" == "423" && ( "$code" == "PROJECT_LOCKED" || "$code" == "FILE_LOCKED" ) ]] && http_lock_retry_allowed "$method" "$path" && (( attempt < HTTP_LOCK_MAX_ATTEMPTS )); then
-      attempt=$((attempt + 1))
-      delay="$(retry_delay_for_attempt "$attempt" "$retry_after")"
-      echo "Locked while calling $path ($(lock_detail_summary "$details_json")); retrying in ${delay}s (${attempt}/${HTTP_LOCK_MAX_ATTEMPTS})..." >&2
       sleep "$delay"
       continue
     fi
@@ -1290,22 +1124,6 @@ http_json_quiet() {
   return 1
 }
 
-prompt_read() {
-  local prompt="$1"
-  local value
-  if [[ -t 0 ]]; then
-    printf "%s" "$prompt" >&2
-    IFS= read -r value
-  elif { exec 3<>/dev/tty; } 2>/dev/null; then
-    printf "%s" "$prompt" >&3
-    IFS= read -r value <&3
-    exec 3>&-
-  else
-    die "Browser login could not start, and the email-code fallback needs an interactive terminal. Retry 'revdoku login' in a terminal."
-  fi
-  printf "%s" "$value"
-}
-
 save_api_key() {
   local key="$1"
   [[ -n "$key" ]] || die "API key is required"
@@ -1330,16 +1148,6 @@ open_browser_url() {
     wslview "$url" >/dev/null 2>&1 && return 0
   fi
   return 1
-}
-
-# Open the selected project in the authenticated dashboard.
-open_dashboard() {
-  if [[ -n "$PROJECT_ID" ]]; then
-    BROWSER_LOGIN_PATH="/projects/view?id=$PROJECT_ID"
-  else
-    BROWSER_LOGIN_PATH="/projects"
-  fi
-  browser_login_link
 }
 
 request_device_agent_key() {
@@ -1390,7 +1198,7 @@ request_device_agent_key() {
     : > "$response_file"
     # Keep http_json_quiet in this shell. Command substitution would run it in a
     # subshell and discard LAST_ERROR_CODE, turning the expected
-    # authorization_pending response into a false legacy-login fallback.
+    # authorization_pending response into a false login failure.
     if http_json_quiet POST "/oauth/token" "$token_payload" > "$response_file"; then
       response="$(cat "$response_file")"
       key="$("$JQ_BIN" -r '.revdoku_api_key // empty' <<<"$response")"
@@ -1422,44 +1230,12 @@ request_device_agent_key() {
   done
 }
 
-request_email_agent_key() {
-  local email code payload response key
-
-  while true; do
-    email="$(prompt_read "Email: ")"
-    [[ -n "$email" ]] || die "email is required"
-
-    payload="$("$JQ_BIN" -nc --arg email "$email" '{email:$email}')"
-    if http_json POST "/api/v1/auth/sign_in_code" "$payload" false >/dev/null; then
-      break
-    fi
-
-    die "could not start email verification"
-  done
-
-  echo "If $email can receive Revdoku sign-in codes, a verification code was sent." >&2
-  echo "If no code arrives, sign in at $APP_URL/users/sign_in or retry browser device sign-in with 'revdoku login'." >&2
-
-  code="$(prompt_read "Code: ")"
-  [[ -n "$code" ]] || die "code is required"
-
-  payload="$("$JQ_BIN" -nc --arg email "$email" --arg code "$code" '{email:$email, code:$code, label:"Revdoku CLI"}')"
-  if ! response="$(http_json POST "/api/v1/auth/sign_in_code/verify" "$payload" false)"; then
-    die "Could not verify the code. If no code arrived or the code is rejected, use 'revdoku login' and complete browser device sign-in."
-  fi
-  key="$("$JQ_BIN" -r '.data.connection.api_key // empty' <<<"$response")"
-  [[ -n "$key" ]] || die "verification did not return an API key. Use 'revdoku login' and complete browser device sign-in."
-
-  save_api_key "$key" || return 1
-}
-
 request_agent_key() {
   if request_device_agent_key; then
     return
   fi
 
-  echo "Browser device login is unavailable on this Revdoku server; using legacy email-code fallback." >&2
-  request_email_agent_key
+  die "Browser device login could not start. Run 'revdoku login' again, or use 'revdoku grant TOKEN' with a connection code from the dashboard."
 }
 
 exchange_agent_grant() {
@@ -1498,7 +1274,7 @@ fi
 
 if [[ "$LOGIN" == "true" && -z "$ACTION" ]]; then
   echo "Login complete. Credentials saved to $CREDENTIALS_PATH." >&2
-  echo "Next: revdoku ls, or revdoku dashboard." >&2
+  echo "Next: revdoku ls." >&2
   exit 0
 fi
 
@@ -1608,147 +1384,6 @@ read_file() {
   download_link "$response" "$READ_FILE_PATH"
 }
 
-# The knowledge base, _kb/: its articles (the public articles of the Help Center and the private notes) and their images.
-# The server holds the rules (slugs, file types, sizes, publish permission); these commands send the request and print its answer.
-INLINE_IMAGE_MAX_BYTES=262144
-
-# The versions that the caller read (--expected-project-version, --expected-version-id): the server changes nothing when one is stale.
-with_expected_project_version() {
-  "$JQ_BIN" -c --arg version "$EXPECTED_PROJECT_VERSION" --arg article "$EXPECTED_VERSION_ID" '
-    (if $version == "" then . else . + {expected_project_version: $version} end)
-    | if $article == "" then . else . + {expected_version_id: $article} end' <<<"$1"
-}
-
-# Prints the text of --file (- reads stdin) into the file named by $1.
-read_local_file() {
-  if [[ "$LOCAL_FILE" == "-" ]]; then
-    cat > "$1"
-  else
-    [[ -f "$LOCAL_FILE" ]] || die "--file does not exist: $LOCAL_FILE"
-    cat -- "$LOCAL_FILE" > "$1"
-  fi
-}
-
-list_articles() {
-  [[ -n "$PROJECT_ID" ]] || die "articles requires --project-id (or a remembered selected project)"
-  local query
-  query="$(query_string visibility "$ARTICLE_VISIBILITY" limit "$LIST_LIMIT" cursor "$LIST_CURSOR")"
-  http_json GET "/api/v1/projects/${PROJECT_ID}/articles${query:+?$query}" "{}"
-}
-
-get_article() {
-  [[ -n "$PROJECT_ID" ]] || die "article requires --project-id"
-  http_json GET "/api/v1/projects/${PROJECT_ID}/articles/${ARTICLE_ID}" "{}"
-}
-
-article_images() {
-  [[ -n "$PROJECT_ID" ]] || die "article images requires --project-id"
-  local query
-  query="$(query_string visibility "$ARTICLE_VISIBILITY" limit "$LIST_LIMIT" cursor "$LIST_CURSOR")"
-  http_json GET "/api/v1/projects/${PROJECT_ID}/articles/images${query:+?$query}" "{}"
-}
-
-article_versions() {
-  [[ -n "$PROJECT_ID" ]] || die "article versions requires --project-id"
-  local query
-  query="$(query_string limit "$LIST_LIMIT" cursor "$LIST_CURSOR")"
-  http_json GET "/api/v1/projects/${PROJECT_ID}/articles/${ARTICLE_ID}/versions${query:+?$query}" "{}"
-}
-
-# The fields of create and update: content from --file, then the options that were given.
-article_payload() {
-  local source="$1"
-  "$JQ_BIN" -nc --arg visibility "$ARTICLE_VISIBILITY" --arg slug "$ARTICLE_SLUG" --arg dnp "$ARTICLE_DO_NOT_PUBLISH" \
-    --rawfile content "$source" --arg has_content "$([[ -n "$LOCAL_FILE" ]] && echo yes)" '
-      {}
-      | if $has_content == "yes" then . + {content: $content} else . end
-      | if $visibility != "" then . + {visibility: $visibility} else . end
-      | if $slug != "" then . + {slug: $slug} else . end
-      | if $dnp != "" then . + {do_not_publish: ($dnp == "true")} else . end'
-}
-
-article_create() {
-  [[ -n "$PROJECT_ID" ]] || die "article create requires --project-id"
-  [[ -n "$ARTICLE_VISIBILITY" ]] || die "article create requires --visibility public or private"
-  [[ -n "$LOCAL_FILE" ]] || die "article create requires --file FILE with the Markdown text (- reads stdin)"
-  local source payload
-  source="$(mktemp)"
-  trap "rm -f $(printf '%q ' "$source")" EXIT
-  read_local_file "$source"
-  payload="$(article_payload "$source")" || die "Could not read the article"
-  rm -f "$source"
-  http_json POST "/api/v1/projects/${PROJECT_ID}/articles" "$(with_expected_project_version "$payload")"
-}
-
-article_update() {
-  [[ -n "$PROJECT_ID" ]] || die "article update requires --project-id"
-  [[ -n "$LOCAL_FILE$ARTICLE_SLUG$ARTICLE_VISIBILITY$ARTICLE_DO_NOT_PUBLISH" ]] || die "article update needs --file, --slug, --visibility or --do-not-publish"
-  local source payload
-  source="$(mktemp)"
-  trap "rm -f $(printf '%q ' "$source")" EXIT
-  [[ -z "$LOCAL_FILE" ]] || read_local_file "$source"
-  payload="$(article_payload "$source")" || die "Could not read the article"
-  rm -f "$source"
-  http_json PATCH "/api/v1/projects/${PROJECT_ID}/articles/${ARTICLE_ID}" "$(with_expected_project_version "$payload")"
-}
-
-article_delete() {
-  [[ -n "$PROJECT_ID" ]] || die "article delete requires --project-id"
-  # A delete takes it in the query, as it takes the reason.
-  local query
-  query="$(query_string expected_project_version "$EXPECTED_PROJECT_VERSION" expected_version_id "$EXPECTED_VERSION_ID")"
-  http_json DELETE "/api/v1/projects/${PROJECT_ID}/articles/${ARTICLE_ID}${query:+?$query}" "{}"
-}
-
-article_restore() {
-  [[ -n "$PROJECT_ID" ]] || die "article restore requires --project-id"
-  [[ -n "$VERSION_ID" ]] || die "article restore requires --version-id ID (see revdoku article versions ID)"
-  validate_id version_id "$VERSION_ID"
-  http_json POST "/api/v1/projects/${PROJECT_ID}/articles/${ARTICLE_ID}/restore" \
-    "$(with_expected_project_version "$("$JQ_BIN" -nc --arg version "$VERSION_ID" '{version_id: $version}')")"
-}
-
-# An image beside the articles: inline up to 256 KB, else through an upload link.
-article_image() {
-  [[ -n "$PROJECT_ID" ]] || die "article image requires --project-id"
-  [[ -n "$LOCAL_FILE" && "$LOCAL_FILE" != "-" ]] || die "article image requires --file FILE (an image file)"
-  [[ -n "$ARTICLE_IMAGE_ARTICLE_ID$ARTICLE_VISIBILITY" ]] || die "article image requires --article-id ID or --visibility public|private"
-  local source name where payload size checksum sha256 link url status header_args=() header value
-  name="${ARTICLE_IMAGE_NAME:-$(basename -- "$LOCAL_FILE" | tr '[:upper:]' '[:lower:]')}"
-  case "$name" in
-    *.jpg|*.jpeg|*.png|*.webp) ;;
-    *) die "article image takes a .jpg, .png or .webp image" ;;
-  esac
-  source="$(mktemp)"
-  trap "rm -f $(printf '%q ' "$source")" EXIT
-  read_local_file "$source"
-  where="$("$JQ_BIN" -nc --arg name "$name" --arg article "$ARTICLE_IMAGE_ARTICLE_ID" --arg visibility "$ARTICLE_VISIBILITY" '
-    {name: $name}
-    | if $article != "" then . + {article_id: $article} else . end
-    | if $visibility != "" then . + {visibility: $visibility} else . end')"
-  size="$(wc -c < "$source" | tr -d '[:space:]')"
-  if [[ "$size" -le "$INLINE_IMAGE_MAX_BYTES" ]]; then
-    payload="$(base64 < "$source" | tr -d '\n\r' | "$JQ_BIN" -Rsc --argjson where "$where" '$where + {content_base64: .}')" || die "Could not read the image"
-  else
-    # A larger image goes to storage through an upload link, then becomes the image.
-    checksum="$(openssl dgst -md5 -binary < "$source" | base64 | tr -d '\n\r')"
-    sha256="$(openssl dgst -sha256 -r < "$source" | cut -d ' ' -f 1)"
-    payload="$("$JQ_BIN" -c --argjson size "$size" --arg checksum "$checksum" --arg sha256 "$sha256" \
-      '. + {size_bytes: $size, checksum: $checksum, sha256: $sha256}' <<<"$where")"
-    link="$(http_json POST "/api/v1/projects/${PROJECT_ID}/articles/images/uploads" "$payload")" || return 1
-    url="$("$JQ_BIN" -er '.data.upload.url' <<<"$link")" || die "upload response did not include url"
-    validate_transfer_url "$url" || die "untrusted upload URL"
-    while IFS=$'\t' read -r header value; do
-      [[ -n "$header" ]] && header_args+=(-H "$header: $value")
-    done < <("$JQ_BIN" -r '.data.upload.headers | to_entries[] | select((.key + .value) | test("[\r\n\t]") | not) | [.key, .value] | @tsv' <<<"$link")
-    status="$(safe_curl -sS -o /dev/null -w "%{http_code}" -X PUT "${header_args[@]}" --data-binary "@$source" --url "$url")" || die "The image was not uploaded"
-    http_status_success "$status" || die "The image was not uploaded (HTTP $status)"
-    payload="$("$JQ_BIN" -c --argjson where "$where" '$where + {signed_blob_id: .data.upload.signed_blob_id}' <<<"$link")"
-  fi
-  rm -f "$source"
-  http_json POST "/api/v1/projects/${PROJECT_ID}/articles/images" "$(with_expected_project_version "$payload")"
-}
-
 # Fetch data.download.url from an API response. The link carries its own
 # authorization: never send the API key to it.
 download_link() {
@@ -1853,11 +1488,6 @@ ticket_command() {
         + (if ($add | names | length) > 0 then {add_labels: ($add | names)} else {} end)
         + (if ($remove | names | length) > 0 then {remove_labels: ($remove | names)} else {} end)')"
       ;;
-    ticket-message-delete)
-      [[ -n "$MESSAGE_ID" ]] || die "ticket-message-delete requires --message-id ID (see revdoku ticket-messages $TICKET_ID)"
-      [[ "$DELETE_CONFIRMATION" == "$MESSAGE_ID" ]] || die "To delete this message and its attachments, repeat with --confirm-delete $MESSAGE_ID"
-      http_json DELETE "${path}/messages/${MESSAGE_ID}" "{}"
-      ;;
     ticket-download)
       [[ -n "$MESSAGE_ID" ]] || die "ticket-download requires --message-id ID (see revdoku ticket-messages $TICKET_ID)"
       path="${path}/messages/${MESSAGE_ID}"
@@ -1921,28 +1551,12 @@ create_project() {
 }
 
 publish_request_body() {
-  local source="/dev/null"
-  if [[ -n "$PASSWORD_FILE" ]]; then
-    if [[ "$PASSWORD_FILE" == "-" ]]; then
-      source="/dev/stdin"
-    else
-      [[ -f "$PASSWORD_FILE" && ! -L "$PASSWORD_FILE" ]] || die "--password-file must be a regular file"
-      source="$PASSWORD_FILE"
-    fi
-  fi
-  # --rawfile keeps the password out of the process arguments.
   if [[ -n "$SUPPORT_HANDOFF$SUPPORT_LINK" && "$ACTION" != "publish" ]]; then die "--support and --support-link work with publish only"; fi
-  if [[ "$EMAIL_ALLOWLIST_SET" == "true" && "$ACTION" != "publish" ]]; then die "--email-allowlist works with publish only"; fi
-  # A preview of a branch takes the site's access: the server refuses access_mode and password with branch.
-  if [[ "$ACTION" == "preview" && -n "$GITHUB_BRANCH" && -n "$ACCESS_MODE$PASSWORD_FILE" ]]; then die "--access-mode and --password-file do not work with preview --branch"; fi
-  "$JQ_BIN" -n --arg mode "$ACCESS_MODE" --arg handoff "$SUPPORT_HANDOFF" --arg link "$SUPPORT_LINK" --arg branch "$([[ "$ACTION" == "preview" ]] && printf '%s' "$GITHUB_BRANCH")" \
-    --arg confirm "$CONFIRM_SOURCE_CODE" --arg allowlist "$EMAIL_ALLOWLIST" --arg allowlist_set "$EMAIL_ALLOWLIST_SET" --rawfile password "$source" \
-    '($password | rtrimstr("\n") | rtrimstr("\r")) as $value
-     | (if $mode == "" then {} else {access_mode: $mode} end) + (if $value == "" then {} else {password: $value} end)
-       + (if $branch == "" then {} else {branch: $branch} end)
+  "$JQ_BIN" -n --arg handoff "$SUPPORT_HANDOFF" --arg link "$SUPPORT_LINK" --arg branch "$([[ "$ACTION" == "preview" ]] && printf '%s' "$GITHUB_BRANCH")" \
+    --arg confirm "$CONFIRM_SOURCE_CODE" \
+    '(if $branch == "" then {} else {branch: $branch} end)
        + (if $confirm == "" then {} else {confirm_source_code: true} end)
-       + (if $handoff == "" and $link == "" then {} else {support: ({handoff: $handoff, link_url: $link} | with_entries(select(.value != "")))} end)
-       + (if $allowlist_set == "true" then {email_allowlist: ($allowlist | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != "")))} else {} end)'
+       + (if $handoff == "" and $link == "" then {} else {support: ({handoff: $handoff, link_url: $link} | with_entries(select(.value != "")))} end)'
 }
 
 # PATCH /projects/ID with the title and the description: the only project fields that this command changes.
@@ -1972,7 +1586,7 @@ site_settings_command() {
   http_json PATCH "$path" "$body"
 }
 
-# A website scan (REST /projects/ID/website_scan): an AI writes articles into _kb/public/ from the pages of a website.
+# A website scan (REST /projects/ID/website_scan): an AI writes docs pages into _docs/ from the pages of a website.
 # A start is never sent twice: it uses credits. It waits for the scan, as publish does.
 website_scan_command() {
   [[ "$PROJECT_ID" =~ ^prj_[A-Za-z0-9]+$ ]] || die "Provide --project-id ID"
@@ -1985,8 +1599,8 @@ website_scan_command() {
     http_json DELETE "$path" "{}"
     return
   fi
-  body="$("$JQ_BIN" -nc --arg urls "$SCAN_URLS" --arg max "$SCAN_MAX_ARTICLES" '
-    {urls: ($urls | split("\n") | map(select(length > 0)))} + (if $max == "" then {} else {max_articles: ($max | tonumber)} end)')"
+  body="$("$JQ_BIN" -nc --arg urls "$SCAN_URLS" --arg max "$SCAN_MAX_PAGES" '
+    {urls: ($urls | split("\n") | map(select(length > 0)))} + (if $max == "" then {} else {max_pages: ($max | tonumber)} end)')"
   # A scan that runs already answers WEBSITE_SCAN_RUNNING. That is an error: it can read other addresses, and this
   # command started no scan. Read it with revdoku scan --read.
   response="$(http_json POST "$path" "$body")" || return 1
@@ -2001,74 +1615,6 @@ archive_project() {
 unarchive_project() {
   [[ -n "$PROJECT_ID" ]] || die "unarchive requires --project-id"
   http_json POST "/api/v1/projects/${PROJECT_ID}/unarchive" "{}"
-}
-
-delete_project() {
-  local project_response account_response state token directory path claimed now expires payload response confirmation
-  directory="$REVDOKU_CONFIG_DIR/delete-confirmations"
-  [[ ! -L "$directory" ]] || die "refusing symlink confirmation storage"
-  if [[ -d "$directory" ]]; then
-    directory="$(cd -P -- "$directory" && pwd -P)"
-  fi
-  now="$(date +%s)"
-  if [[ -n "$DELETE_CONFIRMATION" ]]; then
-    [[ "$DELETE_CONFIRMATION" =~ ^[a-f0-9]{64}$ ]] || die "invalid deletion preview token"
-    path="$directory/$DELETE_CONFIRMATION.json"
-    [[ -f "$path" && ! -L "$path" ]] || die "deletion preview is missing or already consumed"
-    "$JQ_BIN" -e --argjson now "$now" --arg origin "$BASE_URL" --arg account "$ACCOUNT_ID" --arg project "$PROJECT_ID" \
-      '.expires_at > $now and .state.origin == $origin and .state.account.id == $account and .state.project.id == $project' "$path" >/dev/null || die "deletion preview expired or targets differ; preview again"
-  fi
-  project_response="$(http_json GET "/api/v1/projects/${PROJECT_ID}" "{}")" || return 1
-  account_response="$(http_json GET "/api/v1/accounts/${ACCOUNT_ID}" "{}")" || return 1
-  # The preview binds the confirmation to the file-tree version, the settings
-  # version and the counts. Any change between preview and confirm stops it.
-  state="$(printf '%s\n%s\n' "$project_response" "$account_response" | "$JQ_BIN" -csS --arg origin "$BASE_URL" '
-    .[0].data.project as $b | .[1].data.account as $account |
-    if (($b.metadata_version | type == "string" and length > 0) and
-        ($b | has("project_version")) and ($b.project_version | . == null or type == "string") and
-        ($b.version_number | type == "number") and ($b.files_count | type == "number")) | not
-    then error("Incomplete project deletion state; update the client or review in the dashboard") else
-    {origin:$origin, account:($account | {id,name}),
-     project:($b | {id, email:{address:.email.address}, account_id, status, archived_at, metadata_version,
-       project_version, version_number, files_count, storage_bytes, delete, dashboard_url})}
-    end')" || return 1
-  "$JQ_BIN" -e --arg account "$ACCOUNT_ID" --arg project "$PROJECT_ID" '
-    .account.id == $account and .project.id == $project and
-    (.project.account_id == null or .project.account_id == $account) and
-    .project.status == "archived" and .project.delete.allowed == true and (.project.delete.confirmation | type == "string" and length > 0)' <<<"$state" >/dev/null || die "project is not eligible for deletion in the selected account; review its action guidance in the dashboard"
-
-  if [[ -z "$DELETE_CONFIRMATION" ]]; then
-    mkdir -p -- "$directory"
-    [[ ! -L "$directory" ]] || die "refusing symlink confirmation storage"
-    directory="$(cd -P -- "$directory" && pwd -P)"
-    chmod 0700 "$directory"
-    token="$(openssl rand -hex 32)"
-    expires=$((now + 600))
-    "$JQ_BIN" -cn --argjson state "$state" --argjson expires "$expires" \
-      '{state:$state,expires_at:$expires}' | atomic_private_write "$directory/$token.json"
-    # The project and the account as their reads answer them. A time is UTC ISO 8601 with six fraction digits (rule 7).
-    printf '%s\n%s\n' "$project_response" "$account_response" | "$JQ_BIN" -cs --arg token "$token" --argjson expires "$expires" '
-      .[0].data.project as $project | .[1].data.account as $account |
-      {success:true, data:{project:$project, account:$account, preview:true, irreversible:true, confirmation_token:$token,
-        expires_at:($expires | strftime("%Y-%m-%dT%H:%M:%S.000000Z")), dashboard_url:$project.dashboard_url}}'
-    echo "Permanently deletes this project, its emails, files and versions. Obtain user approval for this exact target before --confirm-delete." >&2
-    return 0
-  fi
-
-  "$JQ_BIN" -e --argjson state "$state" --argjson now "$(date +%s)" '.state == $state and .expires_at > $now' "$path" >/dev/null || die "project deletion state changed; preview again"
-  claimed="$(mktemp "$directory/.consumed.XXXXXX")"
-  if ! mv "$path" "$claimed" 2>/dev/null; then
-    rm -f "$claimed"
-    die "deletion preview was already consumed"
-  fi
-  rm -f "$claimed"
-  # The confirmation is a query parameter of the delete (rule 12 of the contract).
-  confirmation="$("$JQ_BIN" -r '.project.delete.confirmation | @uri' <<<"$state")"
-  if ! response="$(http_json DELETE "/api/v1/projects/${PROJECT_ID}?confirmation=${confirmation}" "{}")"; then
-    echo "Deletion was not confirmed. Check project status before creating another preview; this token is consumed." >&2
-    return 1
-  fi
-  printf '%s\n' "$response"
 }
 
 # The answer of GET /v1/status, as the API sends it.
@@ -2090,28 +1636,6 @@ account_status() {
   limits="$(http_json GET "/api/v1/account/limits" "{}")" || return 1
   "$JQ_BIN" -nc --argjson status "$status" --argjson limits "$limits" \
     '{success: true, data: {status: $status.data.status, limits: $limits.data.limits}}'
-}
-
-print_terminal_link_hint() {
-  if [[ -t 2 ]]; then
-    echo "Tip: Cmd-click the link on macOS, or Ctrl-click it on Windows/Linux, if your terminal supports clickable links." >&2
-  fi
-}
-
-# Prints the answer of POST /v1/auth/dashboard_link. The notes for people go to standard error.
-browser_login_link() {
-  local payload response url redirect_path
-  payload="$("$JQ_BIN" -nc --arg redirect_path "$BROWSER_LOGIN_PATH" '{redirect_path:$redirect_path}')"
-  response="$(http_json POST "/api/v1/auth/dashboard_link" "$payload")" || return 1
-  url="$("$JQ_BIN" -r '.data.dashboard_link.url // empty' <<<"$response")"
-  redirect_path="$("$JQ_BIN" -r '.data.dashboard_link.redirect_path // empty' <<<"$response")"
-  [[ -n "$url" ]] || die "browser login response did not include url"
-  validate_api_url "$url"
-  echo "Open Revdoku: $url" >&2
-  [[ -n "$redirect_path" ]] && echo "Destination: $redirect_path" >&2
-  echo "Sign in normally if your browser does not already have a Revdoku session." >&2
-  print_terminal_link_hint
-  printf '%s\n' "$response"
 }
 
 # Best-effort, throttled (~24h), never-blocking notice when the server advertises
@@ -2146,7 +1670,7 @@ maybe_notify_update() {
   fi
 }
 
-[[ "$ACTION" == "delete_project" ]] || maybe_notify_update || true
+maybe_notify_update || true
 
 case "$ACTION" in
   webhook|webhook-set|webhook-delete|events-subscription)
@@ -2181,7 +1705,6 @@ case "$ACTION" in
       # A delete answers {deleted: true, id}. The site goes offline in the background: revdoku site shows it.
       unpublish) http_json DELETE "/api/v1/projects/$PROJECT_ID/publication" "{}" || exit 1 ;;
       *)
-        # A failed password read must stop here: an empty body would publish the site without protection.
         publish_body="$(publish_request_body)" || exit 1
         publish_path="/api/v1/projects/$PROJECT_ID/publication"
         [[ "$ACTION" != "preview" ]] || publish_path="${publish_path}/preview"
@@ -2211,16 +1734,7 @@ case "$ACTION" in
     http_json GET "/api/v1/account/limits" "{}"
     exit 0
     ;;
-  get_account)
-    http_json GET "/api/v1/accounts/${ACCOUNT_DETAILS_ID}" "{}"
-    exit 0
-    ;;
-  list_accounts)
-    accounts_query="$(query_string limit "$LIST_LIMIT" cursor "$LIST_CURSOR")"
-    http_json GET "/api/v1/accounts${accounts_query:+?$accounts_query}" "{}"
-    exit 0
-    ;;
-  list_tickets|ticket|ticket-messages|ticket-reply|ticket-draft|ticket-update|ticket-download|ticket-message-delete)
+  list_tickets|ticket|ticket-messages|ticket-reply|ticket-draft|ticket-update|ticket-download)
     ticket_command
     exit 0
     ;;
@@ -2244,20 +1758,12 @@ case "$ACTION" in
     list_versions
     exit 0
     ;;
-  list_articles|get_article|article_versions|article_images|article_create|article_update|article_delete|article_restore|article_image)
-    "$ACTION"
-    exit 0
-    ;;
   archive_project)
     archive_project
     exit 0
     ;;
   unarchive_project)
     unarchive_project
-    exit 0
-    ;;
-  delete_project)
-    delete_project
     exit 0
     ;;
   create_client_account)
@@ -2273,10 +1779,6 @@ case "$ACTION" in
     if [[ "$ORIGINAL_ARGC" -eq 0 ]]; then
       echo "Tip: run 'revdoku --help' for all commands." >&2
     fi
-    exit 0
-    ;;
-  open_dashboard)
-    open_dashboard
     exit 0
     ;;
 esac

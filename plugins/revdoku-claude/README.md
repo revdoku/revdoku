@@ -38,7 +38,7 @@ content go to Revdoku over HTTPS. Revdoku stores project content and action reco
 under its [Privacy Policy](https://revdoku.com/privacy/). The plugin communicates
 through its declared Revdoku connector and has no separate telemetry service.
 
-Connection does not authorize every operation. Archiving, permanent deletion and
+Connection does not authorize every operation. Archiving and
 agency client creation require the user's requested scope and applicable access.
 Dashboard links grant no access by themselves.
 
@@ -46,7 +46,7 @@ A project's files are a read-only copy of its GitHub repository. Change the file
 
 ## Support
 
-- [Documentation](https://support.revdoku.com/docs/api)
+- [Documentation](https://support.revdoku.com/api)
 - [Terms](https://revdoku.com/terms/)
 - [Service pricing](https://app.revdoku.com/pricing)
 - Contact: support@revdoku.com

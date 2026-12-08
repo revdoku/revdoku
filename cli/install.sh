@@ -2,8 +2,8 @@
 set -euo pipefail
 umask 077
 
-VERSION='1.0.592'
-EXPECTED_SHA256='cfbf660b2990a890c0a6826c9baa81605831a82f0046618d934ddfd1188c9c26'
+VERSION='1.0.593'
+EXPECTED_SHA256='8390edf9e553419dd4d9c1e4c0d71bfbf9ea02303074a6a271add2daa4bf9c2e'
 INSTALL_DIR="${HOME}/.local/bin"
 case "${1:-}" in
   --help|-h)
