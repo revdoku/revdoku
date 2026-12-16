@@ -4,11 +4,11 @@ Revdoku publishes your docs as a site from a GitHub repository. AI agents read t
 through its MCP server, visitors ask questions and get answers from the docs (Ask), and support requests arrive as tickets.
 
 - [Start free](https://app.revdoku.com/users/sign_up)
-- [Documentation](https://support.revdoku.com/)
+- [Documentation](https://docs.revdoku.com/)
 - [Pricing](https://app.revdoku.com/pricing)
 - Support: support@revdoku.com
 
-This repository holds the Revdoku plugins for AI apps and their manifests. The documentation and the examples are in
+This repository holds the Revdoku plugins for AI apps and their manifests. The source of the documentation is
 [revdoku/docs](https://github.com/revdoku/docs).
 
 ## Connect your AI app
@@ -17,7 +17,7 @@ Connect your AI app to create projects, connect GitHub, publish docs, read site 
 
 The hosted MCP server is `https://mcp.revdoku.com`. Add it as a connector in Claude, ChatGPT, Claude Code, Codex
 or another AI app, then sign in through the browser. It uses OAuth, and every tool needs the sign-in.
-See the [MCP guide](https://support.revdoku.com/mcp).
+See the [MCP guide](https://docs.revdoku.com/mcp).
 
 - Claude Code: `claude mcp add --transport http revdoku https://mcp.revdoku.com`.
 - Codex: `codex mcp add revdoku --url https://mcp.revdoku.com`, then `codex mcp login revdoku`.
@@ -39,12 +39,12 @@ Plugins:
 
 ## For developers
 
-The REST API is in the documentation. Every example is an HTTP request:
+The REST API is in the documentation. Every example is an HTTP request, and each page of the reference can send it:
 
-- [Quickstart](https://support.revdoku.com/quickstart)
-- [API guide](https://support.revdoku.com/api) and [API reference](https://support.revdoku.com/api-reference)
-- [Examples](https://github.com/revdoku/docs/tree/main/examples)
-- [Changelog](https://support.revdoku.com/changelog)
+- [Quickstart](https://docs.revdoku.com/quickstart)
+- [API guide](https://docs.revdoku.com/api) and [API reference](https://docs.revdoku.com/api-reference)
+- [Webhooks and events](https://docs.revdoku.com/guides/email-events)
+- [Changelog](https://docs.revdoku.com/changelog)
 
 ## License
 
