@@ -7,7 +7,7 @@ Connect Claude to create projects, connect GitHub, publish docs, read site analy
 This plugin includes the Revdoku skill and hosted MCP connector at
 `https://mcp.revdoku.com`. It runs no local programs and downloads no executable
 dependencies. Claude manages browser sign-in through OAuth. The skill does not
-read environment credentials or install the Revdoku CLI.
+read environment credentials.
 
 ## Connect
 
@@ -42,7 +42,7 @@ Connection does not authorize every operation. Archiving and
 agency client creation require the user's requested scope and applicable access.
 Dashboard links grant no access by themselves.
 
-A project's files are a read-only copy of its GitHub repository. Change the files on GitHub.
+With a repository, a project's docs are a copy of it. Change them with `project_file_write` (a commit on a `revdoku/` branch, then `project_publish` with that branch), or on GitHub.
 
 ## Support
 

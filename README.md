@@ -8,17 +8,19 @@ through its MCP server, visitors ask questions and get answers from the docs (As
 - [Pricing](https://app.revdoku.com/pricing)
 - Support: support@revdoku.com
 
-This repository holds the Revdoku client tooling: the skill, the plugins and the `revdoku`
-command-line tool. The documentation and the examples are in
+This repository holds the Revdoku plugins for AI apps and their manifests. The documentation and the examples are in
 [revdoku/docs](https://github.com/revdoku/docs).
 
 ## Connect your AI app
 
 Connect your AI app to create projects, connect GitHub, publish docs, read site analytics and answer tickets.
 
-The hosted MCP server is `https://mcp.revdoku.com`. Add it as a connector in Claude, ChatGPT
+The hosted MCP server is `https://mcp.revdoku.com`. Add it as a connector in Claude, ChatGPT, Claude Code, Codex
 or another AI app, then sign in through the browser. It uses OAuth, and every tool needs the sign-in.
 See the [MCP guide](https://support.revdoku.com/mcp).
+
+- Claude Code: `claude mcp add --transport http revdoku https://mcp.revdoku.com`.
+- Codex: `codex mcp add revdoku --url https://mcp.revdoku.com`, then `codex mcp login revdoku`.
 
 Or paste this prompt into your AI app:
 
@@ -29,54 +31,11 @@ Connect Revdoku so you can create projects, connect GitHub and publish my docs, 
 [llms-install.md](./llms-install.md) is the setup guide for AI agents.
 Create your account in the browser. Keep verification codes, passwords and API keys out of AI chat.
 
-## Local AI apps
-
-Install the skill with its bundled CLI:
-
-```sh
-npx skills add revdoku/revdoku --skill revdoku -g
-```
-
-To install for one agent, add `--agent codex` (or `claude-code`, `cursor` and so on).
-
-If npm is not available:
-
-```sh
-curl -fsSL https://revdoku.com/install.sh | bash
-```
-
-The installer supports `codex`, `claude-code`, `cursor`, `antigravity`, `opencode`,
-`grok-build`, `hermes`, `openclaw` and `all` through the `REVDOKU_AGENT` environment variable.
-It checks the CLI and the skill files against SHA-256 hashes before it installs them.
-`uninstall.sh` removes them.
-
 Plugins:
 
 - Claude Code: `/plugin marketplace add revdoku/revdoku`, then `/plugin install revdoku@revdoku`.
 - Codex: `codex plugin marketplace add revdoku/revdoku`, then select Revdoku in the plugin browser.
 - Gemini CLI: `gemini extensions install https://github.com/revdoku/revdoku`.
-- Hermes: `hermes skills install revdoku/revdoku/skills/revdoku`.
-
-
-## Command-line tool
-
-The standalone `revdoku` command needs no AI app:
-
-```sh
-curl -fsSL https://github.com/revdoku/revdoku/releases/latest/download/install-cli.sh -o install-cli.sh
-bash install-cli.sh
-revdoku login
-revdoku create --title "Acme docs"
-revdoku github scan acme/docs --project-id prj_...
-revdoku github connect acme/docs --repo-path docs --project-id prj_...
-revdoku publish --project-id prj_...
-```
-
-`create` prints the ID of the new project (`prj_...`). Use it in `--project-id`, or set `REVDOKU_PROJECT_ID`.
-`github scan` prints `recommended_path`, the docs folder of the repository: pass it as `--repo-path`, because a site serves the JSON and YAML files of the folder beside its pages.
-Revdoku only reads the repository. To change the docs, change them on GitHub.
-
-See [cli/README.md](./cli/README.md) or the [CLI guide](https://support.revdoku.com/cli).
 
 ## For developers
 
@@ -89,5 +48,4 @@ The REST API is in the documentation. Every example is an HTTP request:
 
 ## License
 
-MIT. The skill and its bundled CLI can also be used under MIT-0: see the `LICENSE` of the skill.
-The [Terms of Use](https://revdoku.com/terms/) apply to the service.
+MIT. The [Terms of Use](https://revdoku.com/terms/) apply to the service.

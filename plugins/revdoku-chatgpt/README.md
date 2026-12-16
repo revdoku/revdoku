@@ -6,7 +6,7 @@ Connect ChatGPT to create projects, connect GitHub, publish docs, read site anal
 
 This plugin contains the Revdoku skill only. ChatGPT connects to the hosted
 Revdoku MCP server at `https://mcp.revdoku.com` and signs in through OAuth in the
-browser. The plugin runs no local programs and does not install the Revdoku CLI.
+browser. The plugin runs no local programs.
 
 ## Package
 
