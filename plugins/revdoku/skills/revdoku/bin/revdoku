@@ -1,5 +1,0 @@
-#!/usr/bin/env sh
-# Compatibility entrypoint. The readable CLI is bundled once under scripts/.
-set -eu
-SKILL_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-exec bash "$SKILL_DIR/scripts/revdoku.sh" "$@"
