@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Version: 2026-12-02 · Updated: December 2, 2026*
+*Version: 2026-12-17 · Updated: December 17, 2026*
 
 Revdoku, at [revdoku.com](https://revdoku.com), publishes documentation sites from GitHub repositories, with a support mailbox for each site, private file storage and collaboration for people and authorized agents. Revdoku, Armenia operates the website and the Service. This notice covers personal information on our website and Service. Contact [support@revdoku.com](mailto:support@revdoku.com?subject=Privacy) with privacy questions or requests.
 
@@ -44,6 +44,7 @@ Our servers, database and email receiving and sending run on Amazon Web Services
 | Polar | Payments, as merchant of record | United States |
 | Google | Our support and business email (Google Workspace), including service alerts | United States and other countries |
 | Google | Sign in with Google, only if you use it | United States and other countries |
+| Google | Advertising measurement (Google Ads, Google Tag Manager) on revdoku.com, only if you accept optional cookies there | United States and other countries |
 | GitHub | Sign in with GitHub, only if you use it | United States |
 
 Cloudflare handles each request in the data center nearest to the visitor before it reaches our servers in the United States. File and attachment uploads and downloads go directly between your browser or agent and Cloudflare R2 storage. Our earlier deployment in Frankfurt, Germany, with the accounts and files created there before November 2026, is kept only until we have confirmed the move. We plan to delete it by December 5, 2026.
@@ -74,6 +75,6 @@ Copies already received by other people or external tools are outside our contro
 
 Depending on applicable law, you may request access, correction, deletion or a portable copy, object to or restrict processing, withdraw consent, authorize a representative, or complain to a supervisory authority. Contact support; we may verify identity/authority and explain lawful exceptions. For customer-controlled content, contact its administrator; we can assist. We do not discriminate for exercising applicable privacy rights.
 
-Cookies and similar storage support sessions, security, preferences and attribution. Browser controls can restrict them, although essential features may stop working. On published docs sites, “Do Not Track” and Global Privacy Control turn off visitor analytics and search history. In the app we do not currently change our practices in response to “Do Not Track.” We do not sell data or share it for targeted advertising, including when Global Privacy Control is enabled. External services have their own tracking practices.
+Cookies and similar storage support sessions, security, preferences and attribution. Browser controls can restrict them, although essential features may stop working. On revdoku.com, optional cookies load only after you accept them in the cookie banner. They let Google Ads measure which ad brought a visit or a sign-up (cookies with names that start with `_gcl_`, kept for up to 90 days). When you accept, we also keep the click ID of the ad with your sign-up and tell Google Ads that the sign-up happened. We do not use these cookies for personalized ads. You can change your answer with “Cookie settings” at the bottom of each page of revdoku.com. On published docs sites, “Do Not Track” and Global Privacy Control turn off visitor analytics and search history. In the app we do not currently change our practices in response to “Do Not Track.” We do not sell data or share it for targeted advertising, including when Global Privacy Control is enabled. External services have their own tracking practices.
 
 The Service is for adults, not directed to children under 18. Contact us if a child has created an account. We will post updates here before they take effect and may also notify users by email or in the Service, except where law or urgent security requires otherwise; consent will be requested where required.
