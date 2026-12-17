@@ -1,8 +1,8 @@
 # Terms of Use
 
-*Version: 2026-11-26 · Updated: November 26, 2026*
+*Version: 2026-12-17 · Updated: December 17, 2026*
 
-[Previous version](https://revdoku.com/policies/terms-2026-11-17.md)
+[Previous version](https://revdoku.com/policies/terms-2026-11-26.md)
 
 These Terms are between you and Revdoku, Armenia (**Revdoku**, **we** or **us**). They govern Revdoku's docs sites and website publishing, cloud storage, incoming email, collaboration, APIs, CLI and connected agents (the **Service**). They include the [Acceptable Use Policy](https://revdoku.com/acceptable-use/) (**AUP**) and, for published sites, the [Website Publishing Policy](https://revdoku.com/website-publishing-policy/). Our [Privacy Policy](https://revdoku.com/privacy/) explains personal-data handling. These Terms apply when you accept them; changes for existing users follow the notice process below.
 
@@ -38,15 +38,13 @@ Prices, billing periods and limits are disclosed before purchase. Recurring subs
 
 Cancel through billing controls or request support. Cancellation stops renewals; paid access continues through the paid period unless restricted as described above.
 
-**Refunds.** Where a Free plan is offered, you can use it to try the Service before you pay. Fees are nonrefundable except as required by law, applicable payment-provider terms or an express agreement. Cancelling a subscription gives no refund: your plan keeps working until the end of the period you paid for. A valid restriction for your breach does not by itself create a refund entitlement. Requesting a refund or exercising a lawful dispute right is not itself a violation. Cancellation does not erase charges already lawfully owed.
+**Refunds.** Where a free trial is offered, you can use it to try the Service before you pay. Fees are nonrefundable except as required by law, applicable payment-provider terms or an express agreement. Cancelling a subscription gives no refund: your plan keeps working until the end of the period you paid for. A valid restriction for your breach does not by itself create a refund entitlement. Requesting a refund or exercising a lawful dispute right is not itself a violation. Cancellation does not erase charges already lawfully owed.
 
 ## 6. Beta, changes and termination
 
 Revdoku is in beta. Features may contain errors or become unavailable; we may change limits or discontinue features or the Service. For material reductions to a paid service or termination without your breach, we will provide reasonable notice and an opportunity to export content where practicable, and any refund required by law or applicable purchase terms. Urgent legal or security needs may prevent advance notice or export.
 
 You may request account deletion; cancel subscriptions separately. Following termination or inactivity, content may be deleted, subject to the Privacy Policy's retention provisions. Keep copies before closing an account.
-
-**Inactive Free accounts.** We may delete an account on the Free plan, with its mailboxes, emails and files, when nobody has used it for 60 days. A sign-in by any member, a push to a GitHub repository connected to one of the account's buckets, or a request from the account's API keys or connected AI agents counts as use and starts a new 60-day period. Incoming email alone does not count as use. The notice described above does not apply to this deletion, and we do not restore deleted accounts. For accounts created before November 16, 2026, the first 60-day period starts on that date.
 
 ## 7. Warranties and liability
 

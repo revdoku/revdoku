@@ -59,7 +59,6 @@ We may preserve or disclose relevant information for valid legal process, legall
 
 You can delete content through available controls or request account deletion through support. We keep information while your account is active. Versions, backups and records can remain after deletion on these schedules:
 
-- Accounts on the Free plan that nobody uses for 60 days can be deleted with their mailboxes, emails and files, as the [Terms of Use](https://revdoku.com/terms/) describe.
 - File backups keep deleted and earlier file versions for up to 365 days.
 - Raw incoming email waits at Amazon for up to 7 days for delivery. Our raw copy for processing is deleted after 30 days.
 - Activity logs are kept for your plan's period, 30 or 90 days.
