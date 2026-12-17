@@ -1,6 +1,6 @@
 # Website Publishing Policy (Acceptable Use Policy)
 
-*Version: 2026-09-16 · Effective: September 16, 2026*
+*Version: 2026-12-17 · Effective: December 17, 2026*
 
 This policy forms part of our [Terms of Use](https://revdoku.com/terms/) and applies to content and functionality you publish or make available to visitors through Revdoku: websites, published files, visitor-facing shared links, temporary previews, custom domains, embeds, linked offerings, published forms, and public visitor comments. It applies on every plan and to public, password-protected, and email-gated publications. Restricting the audience does not remove a publication from this policy.
 
@@ -78,13 +78,13 @@ You are responsible for everything published through your account, including AI 
 
 Do not evade a restriction through another account, domain, slug, redirect, or substantially similar republication. Do not abuse rate limits, reserve names in bulk, overload the service, or use Revdoku to send unsolicited bulk messages.
 
-Free publications cannot solicit or route payments, donations, tips, deposits, subscriptions, or wallet transfers. Paid publications may link to payment providers for permitted offerings with a clearly identified seller, destination, and purchase terms.
+A publication of an account without a plan cannot solicit or route payments, donations, tips, deposits, subscriptions, or wallet transfers. A publication of an account with a plan may link to payment providers for permitted offerings with a clearly identified seller, destination, and purchase terms.
 
 ## Enforcement and Appeals
 
-These rules apply to Free and paid plans, previews, public sites, password-protected sites, and email-gated sites. Payment does not exempt anyone. There are no written-approval exceptions to the prohibited categories.
+These rules apply to all plans, previews, public sites, password-protected sites, and email-gated sites. Payment does not exempt anyone. There are no written-approval exceptions to the prohibited categories.
 
-Revdoku can review publications and reports, block a publication, require changes, remove content, suspend websites, or restrict accounts that violate this policy. A pending or unsuccessful review may prevent a publication from going live. Account restrictions can affect other websites in the account. A publishing-policy finding does not by itself classify unserved private files as prohibited. Account restrictions, including read-only restrictions on Free accounts, may still follow publication violations to address abuse or protect the service, as described in the Terms. Private files are not automatically published or made available for public review.
+Revdoku can review publications and reports, block a publication, require changes, remove content, suspend websites, or restrict accounts that violate this policy. A pending or unsuccessful review may prevent a publication from going live. Account restrictions can affect other websites in the account. A publishing-policy finding does not by itself classify unserved private files as prohibited. Account restrictions, including read-only restrictions, may still follow publication violations to address abuse or protect the service, as described in the Terms. Private files are not automatically published or made available for public review.
 
 Report violations through [Report Abuse](https://revdoku.com/report-abuse/) or [support@revdoku.com](mailto:support@revdoku.com?subject=Abuse). Include the URL and a brief description. Do not attach abusive intimate or child-exploitation material.
 
