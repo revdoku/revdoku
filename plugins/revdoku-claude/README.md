@@ -42,7 +42,7 @@ Connection does not authorize every operation. Archiving and
 agency client creation require the user's requested scope and applicable access.
 Dashboard links grant no access by themselves.
 
-With a repository, a project's docs are a copy of it. Change them with `project_file_write` (a commit on a `revdoku/` branch, then `project_publish` with that branch), or on GitHub.
+With a GitHub repository, a project's docs are a copy of it, and Revdoku only reads it: change the docs in the repository. Without one, change them with `project_file_write`.
 
 ## Support
 
