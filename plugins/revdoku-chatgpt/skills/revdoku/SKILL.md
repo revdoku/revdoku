@@ -24,7 +24,7 @@ the connection in the browser.
    connection, and to sign in. The [MCP guide](https://docs.revdoku.com/mcp) has the steps.
 3. After a new connection, the person may need to start a new chat.
 
-The tools cover projects, GitHub repositories, publishing, notes for the site's AI Support
+The tools cover projects, GitHub repositories, publishing, notes for the site's Public AI
 Agent, site analytics and support tickets. Each tool describes itself: follow the tool
 descriptions and the server instructions.
 

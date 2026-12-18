@@ -3,7 +3,7 @@
 Revdoku publishes your docs as a site from a GitHub repository. AI agents read the site
 through its MCP server, visitors ask questions and get answers from the docs (Ask), and support requests arrive as tickets.
 
-- [Start free](https://app.revdoku.com/users/sign_up)
+- [Free Trial](https://app.revdoku.com/users/sign_up)
 - [Documentation](https://docs.revdoku.com/)
 - [Pricing](https://app.revdoku.com/pricing)
 - Support: support@revdoku.com
