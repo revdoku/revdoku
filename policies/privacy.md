@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Version: 2026-12-21 · Updated: December 21, 2026*
+*Version: 2026-12-22 · Updated: December 22, 2026*
 
 Revdoku, at [revdoku.com](https://revdoku.com), publishes documentation sites from GitHub repositories, with a support mailbox for each site, private file storage and collaboration for people and authorized agents. Revdoku, Armenia operates the website and the Service. This notice covers personal information on our website and Service. Contact [support@revdoku.com](mailto:support@revdoku.com?subject=Privacy) with privacy questions or requests.
 
@@ -23,7 +23,7 @@ Revdoku controls account, website, security and billing processing. We generally
 
 - **Ask.** We keep each question that a visitor asks, the answer, the page and the time. An AI on Amazon Bedrock reads the question to answer it. When a visitor sends a message to the site's support team, we keep the email address that the visitor typed, for the reply.
 - **Search.** We keep the text of a search, the page where it started, the page that the visitor opened and the visitor's country. We keep no country with a search that the visitor sends to Ask.
-- **Page views.** We count page views without cookies. We use the visitor's IP address for security limits and for counts by country. We do not store the IP address with a question, a search or a page view.
+- **Page views.** We count page views without cookies. We store the name of the browser, the type of device and the operating system that visitors use, only as totals for each day. We do not link them to a visitor. We use the visitor's IP address for security limits and for counts by country. We do not store the IP address with a question, a search or a page view.
 - **Widget opens.** A customer can show the Ask panel of the site on another website, as a widget. When a visitor opens the widget there, we count the open with the address of that page, without the query of the address. We keep nothing with the count that identifies the visitor.
 
 Questions, searches, page counts and widget counts are kept for the customer's plan period, 400 days or up to 2 years. Messages to a support team stay until the customer deletes them. A visitor who uses Do Not Track or Global Privacy Control, or the "Disable analytics" button on the site's Privacy page, is not counted and has no searches kept. Visitors can send privacy requests to the site's owner or to us.
