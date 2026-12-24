@@ -1,7 +1,7 @@
 # Revdoku
 
 Revdoku publishes your docs as a site from a GitHub repository. AI agents read the site
-through its MCP server, visitors ask questions and get answers from the docs (Ask), and support requests arrive as tickets.
+through its MCP server, visitors get answers from the docs in the chat, and support requests arrive as tickets.
 
 - [Free Trial](https://app.revdoku.com/users/sign_up)
 - [Documentation](https://docs.revdoku.com/)

@@ -42,7 +42,7 @@ Call `revdoku_status`, choose an account of `status.accounts`, pass its `account
 ## First task
 
 If the person has a task, continue it after connection. Otherwise, ask which GitHub repository holds the docs.
-A new repository can start as a copy of a Revdoku template repository on GitHub. See [Set up your support portal](https://support.revdoku.com/get-started).
+A new repository can start as a copy of a Revdoku template repository on GitHub. See [Set up your website](https://docs.revdoku.com/get-started).
 Scan the repository (`project_github` scan), connect its `recommended_path`, publish the site and show its address.
 Then offer the next step: read the site analytics, change a docs page or answer a support ticket.
 
