@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Version: 2026-12-23 · Updated: December 23, 2026*
+*Version: 2026-12-24 · Updated: December 24, 2026*
 
 Revdoku, at [revdoku.com](https://revdoku.com), publishes documentation sites from GitHub repositories, with a support mailbox for each site, private file storage and collaboration for people and authorized agents. Revdoku, Armenia operates the website and the Service. This notice covers personal information on our website and Service. Contact [support@revdoku.com](mailto:support@revdoku.com?subject=Privacy) with privacy questions or requests.
 
@@ -21,10 +21,10 @@ Revdoku controls account, website, security and billing processing. We generally
 
 **Visitors of docs sites.** A customer can publish a documentation site with Revdoku. For the visitors of that site, the customer decides what is collected and why, and Revdoku handles the data for the customer:
 
-- **Ask.** We keep each question that a visitor asks, the answer, the page and the time. An AI on Amazon Bedrock reads the question to answer it. When a visitor sends a message to the site's support team, we keep the email address that the visitor typed, for the reply.
-- **Search.** We keep the text of a search, the page where it started, the page that the visitor opened and the visitor's country. We keep no country with a search that the visitor sends to Ask.
+- **Chat.** We keep each question that a visitor asks, the answer, the page and the time. An AI on Amazon Bedrock reads the question to answer it. When a visitor sends a message to the site's support team, we keep the email address that the visitor typed, for the reply.
+- **Search.** We keep the text of a search, the page where it started, the page that the visitor opened and the visitor's country. We keep no country with a search that the visitor sends to the chat.
 - **Page views.** We count page views without cookies. We store the name of the browser, the type of device and the operating system that visitors use, only as totals for each day. We do not link them to a visitor. We use the visitor's IP address for security limits and for counts by country. We do not store the IP address with a question, a search or a page view.
-- **Widget opens.** A customer can show the Ask panel of the site on another website, as a widget. When a visitor opens the widget there, we count the open with the address of that page, without the query of the address. We keep nothing with the count that identifies the visitor.
+- **Widget opens.** A customer can show the chat panel of the site on another website, as a widget. When a visitor opens the widget there, we count the open with the address of that page, without the query of the address. We keep nothing with the count that identifies the visitor.
 - **Tracking links.** A customer can make a link to the site with a short code and send it to a person. When a visitor opens this link, we count the open, keep the time of the last open and send a notice to the customer. We do not keep the visitor's IP address with the count. The customer can know who received the link. When a visitor types the password of a protected site, we count this and send a notice to the customer. We do this also for a visitor who uses Do Not Track or Global Privacy Control.
 
 Questions, searches and the counts of pages, widgets and links are kept for the customer's plan period, 400 days or up to 2 years. Messages to a support team stay until the customer deletes them. A visitor who uses Do Not Track or Global Privacy Control, or the "Disable analytics" button on the site's Privacy page, is not counted and has no searches kept. Visitors can send privacy requests to the site's owner or to us.
