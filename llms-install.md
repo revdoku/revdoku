@@ -8,7 +8,7 @@ Verify the account and granted access with a read, then complete the requested t
 | Task | Connection |
 | --- | --- |
 | AI app (Claude, ChatGPT, Claude Code, Codex, Cursor and others) | [Hosted MCP server](#hosted-mcp-server) |
-| Application backend or a script | [REST API](https://support.revdoku.com/api) at `https://api.revdoku.com/v1` with an API key |
+| Application backend or a script | [REST API](https://docs.revdoku.com/api) at `https://api.revdoku.com/v1` with an API key |
 | Chat app that cannot add connectors | [No connector available](#no-connector-available) |
 
 Use an existing connection when its account and scope fit.

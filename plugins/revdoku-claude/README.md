@@ -46,7 +46,7 @@ With a GitHub repository, a project's docs are a copy of it, and Revdoku only re
 
 ## Support
 
-- [Documentation](https://support.revdoku.com/api)
+- [Documentation](https://docs.revdoku.com/api)
 - [Terms](https://revdoku.com/terms/)
 - [Service pricing](https://app.revdoku.com/pricing)
 - Contact: support@revdoku.com

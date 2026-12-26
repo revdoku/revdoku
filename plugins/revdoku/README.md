@@ -16,7 +16,7 @@ Ask to publish your docs, read the site analytics, answer support tickets or
 connect a GitHub repository. Access must cover the intended account and
 project. Connecting does not authorize unrelated writes or account creation. Dashboard links do not grant access by themselves.
 
-- [Documentation](https://support.revdoku.com/mcp)
+- [Documentation](https://docs.revdoku.com/mcp)
 - [Privacy](https://revdoku.com/privacy/)
 - [Terms](https://revdoku.com/terms/)
 - Support: support@revdoku.com
