@@ -1,6 +1,6 @@
 # Privacy Policy
 
-*Version: 2026-12-25 · Updated: December 25, 2026*
+*Version: 2026-12-28 · Updated: December 28, 2026*
 
 Revdoku, at [revdoku.com](https://revdoku.com), publishes documentation sites from GitHub repositories, with a support mailbox for each site, private file storage and collaboration for people and authorized agents. Revdoku, Armenia operates the website and the Service. This notice covers personal information on our website and Service. Contact [support@revdoku.com](mailto:support@revdoku.com?subject=Privacy) with privacy questions or requests.
 
@@ -28,7 +28,7 @@ Revdoku controls account, website, security and billing processing. We generally
 - **Widget opens.** A customer can show the chat panel of the site on another website, as a widget. When a visitor opens the widget there, we count the open with the address of that page, without the query of the address. We keep nothing with the count that identifies the visitor.
 - **Tracking links.** A customer can make a link to the site with a short code and send it to a person. When a visitor opens this link, we count the open, keep the time of the last open and send a notice to the customer. We do not keep the visitor's IP address with the count. The customer can know who received the link. When a visitor types the password of a protected site, we count this and send a notice to the customer. We do this also for a visitor who uses Do Not Track or Global Privacy Control.
 
-Questions, searches and the counts of pages, widgets and links are kept for the customer's plan period, 400 days or up to 2 years. Messages to a support team stay until the customer deletes them. A visitor who uses Do Not Track or Global Privacy Control, or the "Disable analytics" button on the site's Privacy page, is not counted and has no searches kept. Visitors can send privacy requests to the site's owner or to us.
+Questions and the counts of pages, widgets and links are kept for the customer's plan period, 400 days or up to 2 years. Searches and the visits of AI agents are kept for up to 4 years. Messages to a support team stay until the customer deletes them. A visitor who uses Do Not Track or Global Privacy Control, or the "Disable analytics" button on the site's Privacy page, is not counted and has no searches kept. Visitors can send privacy requests to the site's owner or to us.
 
 **AI agents.** A built-in AI agent checks incoming email for prompt injection and similar risks and labels it, for example as Junk. It is off for new accounts, and account administrators can turn it on. AI agents that you set up read email only as their settings allow. All AI runs on Amazon Web Services (Amazon Bedrock) in the same region as your account's data, and AWS does not keep the data or use it to train models. AI can miss harmful content or label an email wrongly. We do not guarantee its results and, to the extent the law permits, are not responsible for them (see section 7 of the [Terms of Use](https://revdoku.com/terms/)). We do not use AI on high-security accounts.
 
@@ -50,7 +50,7 @@ Our servers, database and email receiving and sending run on Amazon Web Services
 | Google | Advertising measurement (Google Ads, Google Tag Manager) on revdoku.com and on the thank-you page of the app after a purchase, only if you accept optional cookies on revdoku.com | United States and other countries |
 | GitHub | Sign in with GitHub, only if you use it | United States |
 
-Cloudflare handles each request in the data center nearest to the visitor before it reaches our servers in the United States. File and attachment uploads and downloads go directly between your browser or agent and Cloudflare R2 storage. Our earlier deployment in Frankfurt, Germany, with the accounts and files created there before November 2026, is kept only until we have confirmed the move. We plan to delete it by December 5, 2026.
+Cloudflare handles each request in the data center nearest to the visitor before it reaches our servers in the United States. File and attachment uploads and downloads go directly between your browser or agent and Cloudflare R2 storage.
 
 Revdoku is operated from Armenia, so our personnel can access data from there. Email transmission, external integrations, authorized recipients and providers' support or operational processing may involve other countries. Where personal data leaves the EU, we use the safeguards the law requires, such as Standard Contractual Clauses or the EU-U.S. Data Privacy Framework.
 
@@ -65,7 +65,7 @@ You can delete content through available controls or request account deletion th
 - File backups keep deleted and earlier file versions for up to 365 days.
 - Raw incoming email waits at Amazon for up to 7 days for delivery. Our raw copy for processing is deleted after 30 days.
 - Activity logs are kept for your plan's period, 30 or 90 days.
-- Questions, searches and page counts of the visitors of a published docs site are kept for your plan's period, 400 days or up to 2 years.
+- Questions and page counts of the visitors of a published docs site are kept for your plan's period, 400 days or up to 2 years. Searches and the visits of AI agents are kept for up to 4 years.
 - Database backups expire within 90 days. Server and security logs expire within 365 days.
 - Records of blocked email attempts are kept for 90 days.
 - Email addresses from unfinished sign-ups are kept until sign-up is finished or you ask us to delete them.
