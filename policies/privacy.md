@@ -1,12 +1,12 @@
 # Privacy Policy
 
-*Version: 2026-12-28 · Updated: December 28, 2026*
+*Version: 2026-12-29 · Updated: December 29, 2026*
 
 Revdoku, at [revdoku.com](https://revdoku.com), publishes documentation sites from GitHub repositories, with a support mailbox for each site, private file storage and collaboration for people and authorized agents. Revdoku, Armenia operates the website and the Service. This notice covers personal information on our website and Service. Contact [support@revdoku.com](mailto:support@revdoku.com?subject=Privacy) with privacy questions or requests.
 
 ## Information we handle
 
-- **Account information:** email, profile details, authentication information, memberships, permissions, settings and records of agreement acceptance. If you choose Sign in with Google or GitHub, that provider gives us your name and email address.
+- **Account information:** email, profile details, authentication information, memberships, permissions, settings and records of agreement acceptance. If you choose Sign in with Google or GitHub, that provider gives us your name, email address and profile picture.
 - **Content:** files, versions, metadata, incoming and sent messages, sender and recipient details, headers, attachments and related activity. Sources include you, collaborators, integrations and email senders.
 - **Service and device information:** IP addresses and the approximate location they indicate, browser and device details, requests, access and activity logs, errors, security signals and usage totals. The website retains referral/campaign parameters in browser storage for attribution.
 - **Billing and communications:** subscription and transaction records from Polar, our payment provider; support, abuse, appeal and legal correspondence. Polar has its own privacy notice.
