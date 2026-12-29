@@ -65,7 +65,7 @@ Custom connectors depend on the person's plan: see [ChatGPT developer mode](http
 
 ## Plans
 
-New accounts start with a 30-day trial of the Starter plan, without a card. See the [pricing page](https://app.revdoku.com/pricing).
+New accounts start with a 7-day trial of the Starter plan, without a card. See the [pricing page](https://app.revdoku.com/pricing).
 
 ## Verification prompt
 
