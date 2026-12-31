@@ -33,6 +33,8 @@ descriptions and the server instructions.
 
 A backend or a script uses the REST API at `https://api.revdoku.com/v1` with an API key.
 The person makes the key in the dashboard and keeps it in the settings of the program.
+An agent that can run commands gets its own key, also for a person without an account:
+see [Sign up with an AI agent](https://docs.revdoku.com/auth.md).
 See the [quickstart](https://docs.revdoku.com/quickstart) and the
 [API reference](https://docs.revdoku.com/api-reference).
 
